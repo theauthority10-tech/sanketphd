@@ -1,0 +1,2131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Department of Public Health Dentistry | G.D.C. & H. Jamnagar</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Google Fonts: Outfit, Inter, and Merriweather -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Merriweather:ital,wght@0,300;0,700;1,300&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif'],
+                        serif: ['Merriweather', 'serif'],
+                    },
+                    colors: {
+                        primary: '#4F46E5',   /* Deep Indigo */
+                        secondary: '#0EA5E9', /* Vibrant Sky Blue */
+                        accent: '#F97316',    /* Energetic Orange */
+                        dark: '#0F172A',      /* Slate 900 */
+                        light: '#F8FAFC',     /* Slate 50 */
+                        /* Heritage Dental Custom Colors */
+                        alabaster: '#F4F1EA',
+                        teal: '#3A7CA5',
+                        mustard: '#E0A96D',
+                        charcoal: '#2F3E46',
+                        /* Oral Screening Colors */
+                        'os-primary': '#1A365D',
+                        'os-secondary': '#2B6CB0',
+                        'os-teal': '#319795',
+                        'os-accent': '#9B2C2C',
+                        'os-bglight': '#F7FAFC',
+                        /* Tobacco Cessation Brand Colors */
+                        'tc-brand-50': '#f0fdfa',
+                        'tc-brand-100': '#ccfbf1',
+                        'tc-brand-500': '#14b8a6',
+                        'tc-brand-600': '#0d9488',
+                        'tc-brand-900': '#134e4a'
+                    },
+                    boxShadow: {
+                        'glow-primary': '0 0 20px rgba(79, 70, 229, 0.3)',
+                        'glass': '0 8px 32px 0 rgba(31, 38, 135, 0.07)',
+                        'vintage': '4px 4px 0px 0px rgba(47, 62, 70, 0.1)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base styles & Custom Scrollbar */
+        body { background-color: #F8FAFC; overflow-x: hidden; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #F1F5F9; }
+        ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+        /* Smooth Multi-page Virtual Routing */
+        .page-section {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+        .page-section.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Gradient Text */
+        .text-gradient {
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-image: linear-gradient(to right, #4F46E5, #0EA5E9);
+        }
+
+        /* Glassmorphism */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        /* Animations */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        .floating { animation: float 6s ease-in-out infinite; }
+        .floating-delayed { animation: float 6s ease-in-out 3s infinite; }
+
+        /* Fade in animation for dynamic elements */
+        .fade-in { animation: fadeIn 0.5s ease-in; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Card Hover Effects */
+        .feature-card { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px -5px rgba(14, 165, 233, 0.15);
+            border-color: rgba(14, 165, 233, 0.3);
+        }
+        
+        /* Active Nav Indicator */
+        .nav-link { position: relative; }
+        .nav-link.active::after {
+            content: ''; position: absolute; bottom: -4px; left: 50%;
+            transform: translateX(-50%); width: 20px; height: 3px;
+            background-color: #4F46E5; border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="text-slate-700 font-sans antialiased selection:bg-secondary selection:text-white">
+
+    <!-- Floating Navigation -->
+    <nav id="main-nav" class="fixed top-6 left-0 right-0 z-50 px-4 transition-opacity duration-300">
+        <div class="max-w-6xl mx-auto glass-panel rounded-full px-6 py-3 shadow-glass flex justify-between items-center">
+            <!-- Brand -->
+            <div class="flex items-center gap-3 cursor-pointer group" onclick="window.location.hash='#about'">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-secondary text-white flex items-center justify-center text-lg shadow-lg group-hover:rotate-12 transition-transform">
+                    <i class="fas fa-tooth"></i>
+                </div>
+                <div class="hidden sm:block">
+                    <h1 class="font-bold text-dark leading-tight tracking-tight">Public Health Dentistry</h1>
+                    <p class="text-[10px] text-primary font-semibold uppercase tracking-wider">G.D.C. & H. Jamnagar</p>
+                </div>
+            </div>
+            
+            <!-- Links -->
+            <div class="hidden md:flex space-x-8 items-center">
+                <a href="#about" class="nav-link text-sm font-semibold text-slate-500 hover:text-primary transition-colors">Discover</a>
+                <a href="#services" class="nav-link text-sm font-semibold text-slate-500 hover:text-primary transition-colors">Clinical Care</a>
+                <a href="#outreach" class="nav-link text-sm font-semibold text-slate-500 hover:text-primary transition-colors">Outreach</a>
+                <a href="#faculty" class="nav-link text-sm font-semibold text-slate-500 hover:text-primary transition-colors">Faculty</a>
+                <a href="#diet" class="nav-link text-sm font-semibold text-slate-500 hover:text-primary transition-colors">Diet Hub</a>
+            </div>
+
+            <!-- CTA -->
+            <div>
+                <div class="hidden md:flex items-center gap-2 bg-slate-100 text-dark border border-slate-200 px-5 py-2 rounded-full text-xs font-bold shadow-sm">
+                    <i class="far fa-clock text-primary"></i> OPD: 9 AM - 5 PM
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- PAGE 1: DISCOVER / ABOUT -->
+    <section id="about" class="page-section active pt-32 pb-20 min-h-screen relative overflow-hidden flex items-center">
+        <!-- Animated Background Blobs -->
+        <div class="absolute top-0 right-0 w-96 h-96 bg-primary/10 rounded-full mix-blend-multiply filter blur-3xl opacity-70 floating"></div>
+        <div class="absolute bottom-0 left-20 w-72 h-72 bg-secondary/10 rounded-full mix-blend-multiply filter blur-3xl opacity-70 floating-delayed"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
+            <div class="grid grid-cols-1 xl:grid-cols-2 gap-12 lg:gap-20 items-center">
+                
+                <!-- Text Content -->
+                <div class="order-2 xl:order-1">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-slate-200 shadow-sm mb-8">
+                        <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                        <span class="text-xs font-bold text-slate-600 tracking-widest uppercase">G.D.C. & H. Jamnagar</span>
+                    </div>
+                    
+                    <!-- MASSIVE HEADING -->
+                    <h2 class="text-6xl sm:text-7xl md:text-8xl lg:text-[5.5rem] font-black text-dark leading-[0.95] mb-8 tracking-tight">
+                        Department of <br>
+                        <span class="text-gradient inline-block pb-2">Public Health</span> <br>
+                        Dentistry.
+                    </h2>
+                    
+                    <div class="space-y-4 text-slate-600 mb-10 leading-relaxed text-lg max-w-xl">
+                        <p class="font-semibold text-primary text-xl">
+                            Prevention of oral disease and promotion of oral health.
+                        </p>
+                        <p>
+                            Dental public health is a specialized branch of dentistry that focuses on assessing the key dental health needs of communities and developing effective solutions to improve the oral health of populations.
+                        </p>
+                        <p>
+                            We are committed to delivering excellent, accessible healthcare, conducting community-level research, and providing diagnostic outreach to a developing rural population of over 2 crore people across Saurashtra and Kutch.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button onclick="window.location.hash='#services'" class="bg-primary text-white px-8 py-4 rounded-full font-bold shadow-glow-primary hover:bg-indigo-700 hover:-translate-y-1 transition-all flex items-center justify-center gap-3">
+                            Explore Services <i class="fas fa-arrow-right"></i>
+                        </button>
+                        <button onclick="window.location.hash='#faculty'" class="bg-white text-dark border-2 border-slate-200 px-8 py-4 rounded-full font-bold hover:border-primary hover:text-primary transition-colors flex items-center justify-center gap-3">
+                            Meet Our Faculty
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- MULTIPLE PICTURES COMPOSITION -->
+                <div class="order-1 xl:order-2 relative w-full h-[500px] sm:h-[600px]">
+                    <div class="grid grid-cols-2 gap-4 h-full relative z-10">
+                        <!-- Image 1 -->
+                        <div class="col-span-1 h-[60%] mt-auto rounded-[2rem] overflow-hidden shadow-2xl border-4 border-white transform hover:-translate-y-2 transition-transform duration-500 relative group">
+                            <div class="absolute inset-0 bg-primary/20 group-hover:bg-transparent transition-colors z-10"></div>
+                            <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Clinical Care" class="w-full h-full object-cover" />
+                        </div>
+                        
+                        <!-- Image 2 -->
+                        <div class="col-span-1 h-[75%] rounded-[2rem] overflow-hidden shadow-2xl border-4 border-white transform hover:-translate-y-2 transition-transform duration-500 delay-100 relative group">
+                            <div class="absolute inset-0 bg-secondary/20 group-hover:bg-transparent transition-colors z-10"></div>
+                            <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Dental Checkup" class="w-full h-full object-cover" />
+                        </div>
+                        
+                        <!-- Image 3 (Spanning bottom) -->
+                        <div class="col-span-2 h-48 -mt-16 sm:-mt-24 rounded-[2rem] overflow-hidden shadow-2xl border-4 border-white transform hover:-translate-y-2 transition-transform duration-500 delay-200 z-20 relative group">
+                            <div class="absolute inset-0 bg-gradient-to-t from-dark/80 to-transparent z-10"></div>
+                            <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Community Health Team" class="w-full h-full object-cover" />
+                            <div class="absolute bottom-6 left-8 z-20 text-white">
+                                <p class="text-3xl font-black">1.5Cr+</p>
+                                <p class="text-xs font-bold uppercase tracking-widest text-secondary">Citizens Served</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Decorative elements -->
+                    <div class="absolute top-1/4 -right-8 w-24 h-24 bg-gradient-to-br from-accent to-orange-400 rounded-full blur-xl opacity-50"></div>
+                    <div class="absolute bottom-1/4 -left-8 w-32 h-32 bg-gradient-to-br from-primary to-secondary rounded-full blur-2xl opacity-40"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 2: CLINICAL CARE / SERVICES -->
+    <section id="services" class="page-section pt-32 pb-24 min-h-screen relative">
+        <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjIiIGZpbGw9IiNlMmU4ZjAiIGZpbGwtcnVsZT0iZXZlbm9kZCIvPjwvc3ZnPg==')] opacity-50"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-20">
+                <span class="text-secondary font-bold tracking-widest uppercase text-sm mb-3 block">Clinical Excellence</span>
+                <h2 class="text-5xl font-extrabold text-dark mb-6 tracking-tight">Comprehensive Care <br>for the Community</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 max-w-6xl mx-auto">
+                <!-- Card 1 -->
+                <div class="feature-card bg-white rounded-3xl p-8 border border-slate-100 shadow-sm relative overflow-hidden group flex flex-col h-full">
+                    <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-green-400 to-green-500"></div>
+                    <div class="w-16 h-16 rounded-2xl bg-green-50 text-green-500 flex items-center justify-center text-3xl mb-8 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-shield-halved"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-dark mb-4">Preventive</h3>
+                    <ul class="space-y-3 flex-grow">
+                        <li class="flex items-start text-slate-600"><i class="fas fa-arrow-right text-green-500 mt-1 mr-3 text-sm"></i> Fluoride Applications</li>
+                        <li class="flex items-start text-slate-600"><i class="fas fa-arrow-right text-green-500 mt-1 mr-3 text-sm"></i> Pit & Fissure Sealants</li>
+                        <li class="flex items-start text-slate-600"><i class="fas fa-arrow-right text-green-500 mt-1 mr-3 text-sm"></i> Oral Prophylaxis</li>
+                    </ul>
+                    <button onclick="openClinicalModal('Preventive Care')" class="mt-6 w-full bg-green-50 text-green-600 hover:bg-green-500 hover:text-white border border-green-100 py-2.5 rounded-xl text-sm font-bold transition-colors focus:outline-none">Book Appointment</button>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="feature-card bg-white rounded-3xl p-8 border border-slate-100 shadow-sm relative overflow-hidden group flex flex-col h-full">
+                    <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-secondary to-blue-600"></div>
+                    <div class="w-16 h-16 rounded-2xl bg-blue-50 text-secondary flex items-center justify-center text-3xl mb-8 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-wand-magic-sparkles"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-dark mb-4">Restorative</h3>
+                    <ul class="space-y-3 flex-grow">
+                        <li class="flex items-start text-slate-600"><i class="fas fa-arrow-right text-secondary mt-1 mr-3 text-sm"></i> Atraumatic Treatment (ART)</li>
+                        <li class="flex items-start text-slate-600"><i class="fas fa-arrow-right text-secondary mt-1 mr-3 text-sm"></i> GIC Fillings</li>
+                        <li class="flex items-start text-slate-600"><i class="fas fa-arrow-right text-secondary mt-1 mr-3 text-sm"></i> Composite Fillings</li>
+                    </ul>
+                    <button onclick="openClinicalModal('Restorative Care')" class="mt-6 w-full bg-blue-50 text-secondary hover:bg-secondary hover:text-white border border-blue-100 py-2.5 rounded-xl text-sm font-bold transition-colors focus:outline-none">Book Appointment</button>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="feature-card bg-white rounded-3xl p-8 border border-slate-100 shadow-sm relative overflow-hidden group flex flex-col h-full">
+                    <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-red-500 to-pink-500"></div>
+                    <div class="w-16 h-16 rounded-2xl bg-red-50 text-red-500 flex items-center justify-center text-3xl mb-8 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-heart-pulse"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-dark mb-4">Emergency</h3>
+                    <ul class="space-y-3 flex-grow">
+                        <li class="flex items-start text-slate-600"><i class="fas fa-arrow-right text-red-500 mt-1 mr-3 text-sm"></i> Simple Extractions</li>
+                        <li class="flex items-start text-slate-600"><i class="fas fa-arrow-right text-red-500 mt-1 mr-3 text-sm"></i> Root Canal Openings</li>
+                        <li class="flex items-start text-slate-600"><i class="fas fa-arrow-right text-red-500 mt-1 mr-3 text-sm"></i> Pain Management</li>
+                    </ul>
+                    <button onclick="openClinicalModal('Emergency Care')" class="mt-6 w-full bg-red-50 text-red-500 hover:bg-red-500 hover:text-white border border-red-100 py-2.5 rounded-xl text-sm font-bold transition-colors focus:outline-none">Book Appointment</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 2.5: OUTREACH -->
+    <section id="outreach" class="page-section pt-32 pb-24 min-h-screen relative bg-slate-50 overflow-hidden">
+        <!-- Decorative blobs -->
+        <div class="absolute -right-40 top-40 w-96 h-96 bg-purple-500/5 rounded-full blur-3xl"></div>
+        <div class="absolute -left-40 bottom-0 w-96 h-96 bg-teal-500/5 rounded-full blur-3xl"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-20">
+                <span class="text-purple-600 font-bold tracking-widest uppercase text-sm mb-3 block">Beyond the Clinic</span>
+                <h2 class="text-5xl font-extrabold text-dark mb-6 tracking-tight">Community Outreach</h2>
+                <p class="text-slate-500 text-lg">Proactive health initiatives designed to educate, screen, and support our broader population across the region.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Oral Screening -->
+                <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm hover:shadow-xl transition-all group flex flex-col h-full relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-blue-400 to-teal-400"></div>
+                    <div class="w-16 h-16 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-dark mb-3">Oral Screenings</h3>
+                    <p class="text-slate-600 mb-8 flex-grow">Early detection of potentially malignant disorders saves lives. Join our community screening camps.</p>
+                    <button onclick="window.location.hash='#oral-screening'" class="w-full bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white border border-blue-100 py-3 rounded-xl font-bold transition-colors flex justify-center items-center gap-2 focus:outline-none">
+                        Learn More <i class="fas fa-arrow-right text-sm"></i>
+                    </button>
+                </div>
+
+                <!-- Dietary Counseling -->
+                <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm hover:shadow-xl transition-all group flex flex-col h-full relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-mustard to-orange-400"></div>
+                    <div class="w-16 h-16 rounded-2xl bg-orange-50 text-orange-500 flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-apple-whole"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-dark mb-3">Dietary Counseling</h3>
+                    <p class="text-slate-600 mb-8 flex-grow">Evidence-based nutritional counseling to combat dental caries and systemic diseases.</p>
+                    <a href="#dietary-counseling" target="_blank" rel="noopener noreferrer" class="w-full bg-orange-50 text-orange-600 hover:bg-orange-500 hover:text-white border border-orange-100 py-3 rounded-xl font-bold transition-colors flex justify-center items-center gap-2 text-center focus:outline-none">
+                        Heritage Nutrition <i class="fas fa-external-link-alt text-sm"></i>
+                    </a>
+                </div>
+
+                <!-- Tobacco Cessation -->
+                <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm hover:shadow-xl transition-all group flex flex-col h-full relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-emerald-400 to-emerald-600"></div>
+                    <div class="w-16 h-16 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-dark mb-3">Tobacco Cessation</h3>
+                    <p class="text-slate-600 mb-8 flex-grow">A structured journey to break free from nicotine addiction with dedicated medical guidance.</p>
+                    <button onclick="window.location.hash='#tobacco-cessation'" class="w-full bg-emerald-50 text-emerald-600 hover:bg-emerald-600 hover:text-white border border-emerald-100 py-3 rounded-xl font-bold transition-colors flex justify-center items-center gap-2 focus:outline-none">
+                        BreatheFree <i class="fas fa-arrow-right text-sm"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 3: FACULTY -->
+    <section id="faculty" class="page-section pt-32 pb-24 min-h-screen bg-slate-50 relative overflow-hidden">
+        <div class="absolute -left-40 top-40 w-96 h-96 bg-primary/5 rounded-full blur-3xl"></div>
+        <div class="absolute right-0 bottom-0 w-96 h-96 bg-secondary/5 rounded-full blur-3xl"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16">
+                <span class="text-primary font-bold tracking-widest uppercase text-sm mb-3 block">Department Leaders</span>
+                <h2 class="text-5xl font-extrabold text-dark mb-4 tracking-tight">Our Faculty Experts</h2>
+                <p class="text-slate-500 max-w-2xl mx-auto text-lg">The dedicated educators and doctors guiding research, clinical excellence, and community initiatives in the Department of Public Health Dentistry.</p>
+            </div>
+
+            <!-- Faculty Grid Container -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                
+                <!-- PROFESSOR -->
+                <div class="glass-panel p-8 rounded-3xl border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all text-center group bg-white">
+                    <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-tr from-primary to-secondary p-1 mb-6 relative">
+                        <div class="absolute inset-0 rounded-full bg-primary animate-ping opacity-20"></div>
+                        <div class="w-full h-full bg-white rounded-full flex items-center justify-center text-primary text-3xl relative z-10">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-bold text-dark mb-1">Dr. Rohit Agrawal</h3>
+                    <div class="inline-block px-3 py-1 bg-primary/10 text-primary rounded-full text-sm font-bold uppercase tracking-wide mt-2">Professor</div>
+                </div>
+
+                <!-- ASSOCIATE PROFESSORS -->
+                <div class="glass-panel p-8 rounded-3xl border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all text-center group bg-white">
+                    <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-tr from-secondary to-blue-500 p-1 mb-6">
+                        <div class="w-full h-full bg-white rounded-full flex items-center justify-center text-secondary text-2xl">
+                            <i class="fas fa-user-doctor"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-1">Dr. Siddhi Hathiwala</h3>
+                    <p class="text-secondary font-semibold text-sm">Associate Professor</p>
+                </div>
+
+                <div class="glass-panel p-8 rounded-3xl border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all text-center group bg-white">
+                    <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-tr from-secondary to-blue-500 p-1 mb-6">
+                        <div class="w-full h-full bg-white rounded-full flex items-center justify-center text-secondary text-2xl">
+                            <i class="fas fa-user-doctor"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-1">Dr. Devanshu Chaudhary</h3>
+                    <p class="text-secondary font-semibold text-sm">Associate Professor</p>
+                </div>
+
+                <div class="glass-panel p-8 rounded-3xl border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all text-center group bg-white">
+                    <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-tr from-secondary to-blue-500 p-1 mb-6">
+                        <div class="w-full h-full bg-white rounded-full flex items-center justify-center text-secondary text-2xl">
+                            <i class="fas fa-user-doctor"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-1">Dr. Mayur Mishra</h3>
+                    <p class="text-secondary font-semibold text-sm">Associate Professor</p>
+                </div>
+
+                <!-- ASSISTANT PROFESSORS -->
+                <div class="glass-panel p-8 rounded-3xl border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all text-center group bg-white">
+                    <div class="w-20 h-20 mx-auto rounded-full bg-slate-200 p-1 mb-6">
+                        <div class="w-full h-full bg-white rounded-full flex items-center justify-center text-slate-500 text-2xl">
+                            <i class="fas fa-user"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-1">Dr. Rajesh Patel</h3>
+                    <p class="text-slate-500 font-medium text-sm">Assistant Professor</p>
+                </div>
+
+                <div class="glass-panel p-8 rounded-3xl border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all text-center group bg-white">
+                    <div class="w-20 h-20 mx-auto rounded-full bg-slate-200 p-1 mb-6">
+                        <div class="w-full h-full bg-white rounded-full flex items-center justify-center text-slate-500 text-2xl">
+                            <i class="fas fa-user"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-1">Dr. Niharika Benjamin</h3>
+                    <p class="text-slate-500 font-medium text-sm">Assistant Professor</p>
+                </div>
+
+                <div class="glass-panel p-8 rounded-3xl border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all text-center group bg-white">
+                    <div class="w-20 h-20 mx-auto rounded-full bg-slate-200 p-1 mb-6">
+                        <div class="w-full h-full bg-white rounded-full flex items-center justify-center text-slate-500 text-2xl">
+                            <i class="fas fa-user"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-1">Dr. Drashti Vaishnav</h3>
+                    <p class="text-slate-500 font-medium text-sm">Assistant Professor</p>
+                </div>
+
+                <!-- TUTORS -->
+                <div class="flex flex-col gap-4 w-full h-full justify-center">
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-4 hover:border-slate-300 transition-colors">
+                        <div class="w-12 h-12 bg-slate-100 rounded-full flex items-center justify-center text-slate-400">
+                            <i class="fas fa-stethoscope"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-dark text-md">Dr. Dhruti Pobaru</h4>
+                            <p class="text-xs text-slate-500 font-semibold uppercase tracking-wider">Tutor</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-4 hover:border-slate-300 transition-colors">
+                        <div class="w-12 h-12 bg-slate-100 rounded-full flex items-center justify-center text-slate-400">
+                            <i class="fas fa-stethoscope"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-dark text-md">Dr. Arpit Patel</h4>
+                            <p class="text-xs text-slate-500 font-semibold uppercase tracking-wider">Tutor</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-4 hover:border-slate-300 transition-colors">
+                        <div class="w-12 h-12 bg-slate-100 rounded-full flex items-center justify-center text-slate-400">
+                            <i class="fas fa-stethoscope"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-dark text-md">Dr. Manjari Khatri</h4>
+                            <p class="text-xs text-slate-500 font-semibold uppercase tracking-wider">Tutor</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 4: DIET COUNSELLING -->
+    <section id="diet" class="page-section pt-32 pb-24 min-h-screen relative overflow-hidden bg-dark text-white">
+        <div class="absolute inset-0 bg-gradient-to-br from-slate-900 via-primary/20 to-slate-900"></div>
+        <div class="absolute top-0 right-0 w-full h-full bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMSIgZmlsbD0iI2ZmZiIgZmlsbC1vcGFjaXR5PSIwLjEiLz48L3N2Zz4=')]"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-20">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-white/10 text-white text-2xl mb-6 backdrop-blur-md border border-white/20">
+                    <i class="fas fa-apple-whole"></i>
+                </div>
+                <h2 class="text-5xl font-extrabold mb-6 text-transparent bg-clip-text bg-gradient-to-r from-white to-slate-400 tracking-tight">Nutrition & Oral Health</h2>
+                <p class="text-slate-400 max-w-2xl mx-auto text-lg">Understanding the lifecycle of decay to empower your preventive habits.</p>
+            </div>
+
+            <!-- Engaging Timeline Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                
+                <div class="glass-panel !bg-white/5 !border-white/10 p-8 rounded-3xl relative overflow-hidden group hover:!bg-white/10 transition-colors">
+                    <div class="text-6xl font-black text-white/5 absolute -right-4 -bottom-4 group-hover:scale-110 transition-transform">01</div>
+                    <div class="w-12 h-12 rounded-full bg-yellow-500/20 text-yellow-400 flex items-center justify-center text-xl mb-6 border border-yellow-500/30">
+                        <i class="fas fa-cookie"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">Sugar Intake</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Fermentable carbohydrates and sugars adhere to the tooth surface, creating a feeding ground for oral flora.</p>
+                </div>
+
+                <div class="glass-panel !bg-white/5 !border-white/10 p-8 rounded-3xl relative overflow-hidden group hover:!bg-white/10 transition-colors mt-0 md:mt-8">
+                    <div class="text-6xl font-black text-white/5 absolute -right-4 -bottom-4 group-hover:scale-110 transition-transform">02</div>
+                    <div class="w-12 h-12 rounded-full bg-orange-500/20 text-orange-400 flex items-center justify-center text-xl mb-6 border border-orange-500/30">
+                        <i class="fas fa-bacteria"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">Acid Production</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Cariogenic bacteria rapidly break down these food residues, producing highly concentrated lactic acid.</p>
+                </div>
+
+                <div class="glass-panel !bg-white/5 !border-white/10 p-8 rounded-3xl relative overflow-hidden group hover:!bg-white/10 transition-colors mt-0 md:mt-16">
+                    <div class="text-6xl font-black text-white/5 absolute -right-4 -bottom-4 group-hover:scale-110 transition-transform">03</div>
+                    <div class="w-12 h-12 rounded-full bg-red-500/20 text-red-400 flex items-center justify-center text-xl mb-6 border border-red-500/30">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">Demineralization</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">The acidic environment dissolves the hard tissues of the tooth (enamel and dentin), leading to cavities.</p>
+                </div>
+
+                <div class="glass-panel !bg-white/5 !border-white/10 p-8 rounded-3xl relative overflow-hidden group hover:!bg-white/10 transition-colors mt-0 md:mt-24">
+                    <div class="text-6xl font-black text-white/5 absolute -right-4 -bottom-4 group-hover:scale-110 transition-transform">04</div>
+                    <div class="w-12 h-12 rounded-full bg-green-500/20 text-green-400 flex items-center justify-center text-xl mb-6 border border-green-500/30">
+                        <i class="fas fa-shield-heart"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">Prevention</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Maintain a low-carb diet. Neutralize acids after eating and brush twice daily with fluoridated toothpaste.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 5: DIETARY COUNSELING (HERITAGE NUTRITION) -->
+    <section id="dietary-counseling" class="page-section min-h-screen bg-alabaster text-charcoal font-inter pb-0">
+        <!-- Heritage Navigation -->
+        <nav class="fixed w-full top-0 left-0 bg-alabaster/95 backdrop-blur-sm z-[60] border-b border-charcoal/10 transition-all duration-300 h-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full">
+                <div class="flex justify-between items-center h-full">
+                    <div class="flex-shrink-0 flex items-center gap-4">
+                        <a href="#services" class="text-charcoal hover:text-teal transition-colors" title="Back to Clinical Care">
+                            <i class="fas fa-arrow-left text-xl"></i>
+                        </a>
+                        <button onclick="document.getElementById('hdn-home').scrollIntoView({behavior: 'smooth'})" class="font-serif text-2xl font-bold text-teal tracking-tight hover:text-charcoal transition-colors focus:outline-none">
+                            Heritage<span class="text-mustard">Dental</span> Nutrition
+                        </button>
+                    </div>
+                    <!-- Desktop Menu -->
+                    <div class="hidden md:flex space-x-8 items-center">
+                        <button onclick="document.getElementById('hdn-systemic').scrollIntoView({behavior: 'smooth'})" class="text-sm font-semibold text-charcoal hover:text-teal transition-colors focus:outline-none">The Connection</button>
+                        <button onclick="document.getElementById('hdn-approach').scrollIntoView({behavior: 'smooth'})" class="text-sm font-semibold text-charcoal hover:text-teal transition-colors focus:outline-none">Our Approach</button>
+                        <button onclick="document.getElementById('hdn-tools').scrollIntoView({behavior: 'smooth'})" class="text-sm font-semibold text-charcoal hover:text-teal transition-colors focus:outline-none">Tools & Assessment</button>
+                        <button onclick="document.getElementById('hdn-standards').scrollIntoView({behavior: 'smooth'})" class="text-sm font-semibold text-charcoal hover:text-teal transition-colors focus:outline-none">Clinical Care</button>
+                        <button onclick="document.getElementById('hdn-contact').scrollIntoView({behavior: 'smooth'})" class="bg-mustard text-charcoal font-bold py-2 px-5 rounded-full hover:bg-yellow-500 hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-200 focus:outline-none">Book Consultation</button>
+                    </div>
+                    <!-- Mobile Menu Button -->
+                    <div class="md:hidden flex items-center">
+                        <button id="hdn-mobile-menu-btn" class="text-charcoal hover:text-teal focus:outline-none">
+                            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <!-- Mobile Menu Dropdown -->
+            <div id="hdn-mobile-menu" class="hidden md:hidden bg-alabaster border-b border-charcoal/10 absolute w-full shadow-lg">
+                <div class="px-2 pt-2 pb-4 space-y-1 sm:px-3">
+                    <button onclick="document.getElementById('hdn-systemic').scrollIntoView({behavior: 'smooth'}); document.getElementById('hdn-mobile-menu').classList.add('hidden');" class="w-full text-left block px-3 py-2 rounded-md text-base font-medium text-charcoal hover:bg-teal hover:text-white focus:outline-none">The Connection</button>
+                    <button onclick="document.getElementById('hdn-approach').scrollIntoView({behavior: 'smooth'}); document.getElementById('hdn-mobile-menu').classList.add('hidden');" class="w-full text-left block px-3 py-2 rounded-md text-base font-medium text-charcoal hover:bg-teal hover:text-white focus:outline-none">Our Approach</button>
+                    <button onclick="document.getElementById('hdn-tools').scrollIntoView({behavior: 'smooth'}); document.getElementById('hdn-mobile-menu').classList.add('hidden');" class="w-full text-left block px-3 py-2 rounded-md text-base font-medium text-charcoal hover:bg-teal hover:text-white focus:outline-none">Tools</button>
+                    <button onclick="document.getElementById('hdn-standards').scrollIntoView({behavior: 'smooth'}); document.getElementById('hdn-mobile-menu').classList.add('hidden');" class="w-full text-left block px-3 py-2 rounded-md text-base font-medium text-charcoal hover:bg-teal hover:text-white focus:outline-none">Standards</button>
+                    <button onclick="document.getElementById('hdn-contact').scrollIntoView({behavior: 'smooth'}); document.getElementById('hdn-mobile-menu').classList.add('hidden');" class="w-full text-center block px-3 py-2 mt-4 rounded-md text-base font-bold bg-mustard text-charcoal hover:bg-yellow-500 focus:outline-none">Book Consultation</button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Section 1: Hero & Introduction -->
+        <div id="hdn-home" class="pt-32 pb-20 md:pt-40 md:pb-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-12">
+            <div class="md:w-1/2 space-y-6">
+                <h1 class="font-serif text-4xl md:text-5xl lg:text-6xl font-bold leading-tight text-charcoal">
+                    The Link Between Diet and <span class="text-teal">Dental Health</span>
+                </h1>
+                <p class="text-lg md:text-xl font-light leading-relaxed">
+                    "A bidirectional relationship exists between oral health and diet and nutrition. Diet and nutrition affect the health of the tissues in the mouth; and the health of the mouth affects nutrients consumed."
+                </p>
+                <p class="text-sm font-semibold text-teal tracking-wider uppercase">— American Dental Association</p>
+                <div class="pt-4 flex flex-col sm:flex-row gap-4">
+                    <button onclick="document.getElementById('hdn-approach').scrollIntoView({behavior: 'smooth'})" class="text-center bg-teal text-white font-bold py-3 px-8 rounded-full hover:bg-opacity-90 hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-200 focus:outline-none">
+                        Discover Our Approach
+                    </button>
+                    <button onclick="document.getElementById('hdn-contact').scrollIntoView({behavior: 'smooth'})" class="text-center bg-transparent border-2 border-charcoal text-charcoal font-bold py-3 px-8 rounded-full hover:bg-charcoal hover:text-alabaster transition-all duration-200 focus:outline-none">
+                        Schedule a Visit
+                    </button>
+                </div>
+            </div>
+            <div class="md:w-1/2">
+                <div class="relative rounded-2xl overflow-hidden vintage-shadow border border-charcoal/10 aspect-[4/3] bg-teal/10 flex items-center justify-center">
+                    <!-- SVG placeholder -->
+                    <svg class="w-1/2 h-1/2 text-teal opacity-50" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 2: The Oral-Systemic Connection -->
+        <div id="hdn-systemic" class="py-20 bg-white border-y border-charcoal/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="font-serif text-3xl md:text-4xl font-bold text-charcoal mb-4">The Oral-Systemic Connection</h2>
+                    <p class="max-w-2xl mx-auto text-lg text-charcoal/80">Exploring the impact of diet on oral and systemic health through evidence-based research.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Card 1 -->
+                    <div class="bg-alabaster p-8 rounded-xl vintage-shadow hover:-translate-y-1 transition-transform duration-300 border-t-4 border-teal">
+                        <div class="w-12 h-12 bg-teal/20 rounded-full flex items-center justify-center mb-6">
+                            <svg class="w-6 h-6 text-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold mb-3">Dental Caries & Free Sugars</h3>
+                        <p class="text-sm leading-relaxed text-charcoal/80">
+                            The consumption of dietary free sugars has been associated with an increased risk of developing dental caries. Highly retentive fermentable carbohydrates have a delayed rate of oral clearance, increasing exposure to decreased pH.
+                        </p>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="bg-alabaster p-8 rounded-xl vintage-shadow hover:-translate-y-1 transition-transform duration-300 border-t-4 border-mustard">
+                        <div class="w-12 h-12 bg-mustard/20 rounded-full flex items-center justify-center mb-6">
+                            <svg class="w-6 h-6 text-mustard" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold mb-3">Enamel Erosion</h3>
+                        <p class="text-sm leading-relaxed text-charcoal/80">
+                            Frequent consumption of acidic food and beverages is directly associated with an increased risk of erosive tooth wear, stripping protective layers and weakening structural integrity over time.
+                        </p>
+                    </div>
+                    <!-- Card 3 -->
+                    <div class="bg-alabaster p-8 rounded-xl vintage-shadow hover:-translate-y-1 transition-transform duration-300 border-t-4 border-charcoal">
+                        <div class="w-12 h-12 bg-charcoal/10 rounded-full flex items-center justify-center mb-6">
+                            <svg class="w-6 h-6 text-charcoal" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold mb-3">Periodontal Health</h3>
+                        <p class="text-sm leading-relaxed text-charcoal/80">
+                            While the complex nature of periodontal disease makes it difficult to determine its exact relationship with diet, proper nutrition is crucial for minimizing periodontal inflammation and supporting tissue health.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 3: Our Counseling Approach -->
+        <div id="hdn-approach" class="py-20 bg-teal text-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col lg:flex-row items-center gap-16">
+                    <div class="lg:w-1/2">
+                        <h2 class="font-serif text-3xl md:text-4xl font-bold mb-6 text-alabaster">Counseling Without Judgment</h2>
+                        <p class="text-lg font-light mb-6 leading-relaxed opacity-90">
+                            We utilize <strong>Motivational Interviewing (MI)</strong>, a patient-centered counseling approach where our clinicians work collaboratively with you to evoke your own thoughts and ideas, empowering you to make healthier decisions by choice, rather than by lecture.
+                        </p>
+                        <p class="text-sm mb-8 opacity-80 italic">
+                            "Rather than judging or disapproving of your patient's behaviors, you're communicating that you're there to provide them with education, guidance and support."
+                        </p>
+                    </div>
+                    
+                    <div class="lg:w-1/2 w-full">
+                        <div class="bg-alabaster rounded-xl p-8 text-charcoal vintage-shadow">
+                            <h3 class="font-serif text-2xl font-bold mb-6 border-b-2 border-mustard inline-block pb-1">The O.A.R.S Framework</h3>
+                            <ul class="space-y-6">
+                                <li class="flex items-start">
+                                    <span class="bg-mustard text-charcoal font-bold w-8 h-8 rounded-full flex items-center justify-center shrink-0 mt-1 shadow">O</span>
+                                    <div class="ml-4">
+                                        <h4 class="font-bold text-lg">Open-Ended Questions</h4>
+                                        <p class="text-sm opacity-80 mt-1">Thought-provoking questions that put you at ease, rather than putting you on the defensive.</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="bg-mustard text-charcoal font-bold w-8 h-8 rounded-full flex items-center justify-center shrink-0 mt-1 shadow">A</span>
+                                    <div class="ml-4">
+                                        <h4 class="font-bold text-lg">Affirmations</h4>
+                                        <p class="text-sm opacity-80 mt-1">Validating your views and perceived barriers to change with empathy and understanding.</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="bg-mustard text-charcoal font-bold w-8 h-8 rounded-full flex items-center justify-center shrink-0 mt-1 shadow">R</span>
+                                    <div class="ml-4">
+                                        <h4 class="font-bold text-lg">Reflective Listening</h4>
+                                        <p class="text-sm opacity-80 mt-1">We sit back and listen intently to your point of view, avoiding interrupting or lecturing.</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="bg-mustard text-charcoal font-bold w-8 h-8 rounded-full flex items-center justify-center shrink-0 mt-1 shadow">S</span>
+                                    <div class="ml-4">
+                                        <h4 class="font-bold text-lg">Summarizing</h4>
+                                        <p class="text-sm opacity-80 mt-1">Re-stating your viewpoint and concerns to ensure we are aligned before collaboratively building a change plan.</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 4: Patient Assessment & Tools -->
+        <div id="hdn-tools" class="py-20 bg-alabaster relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="font-serif text-3xl md:text-4xl font-bold text-charcoal mb-4">Assessment & Tools</h2>
+                    <p class="max-w-2xl mx-auto text-lg text-charcoal/80">Before making changes, we need to understand your baseline. We use clinically validated tools to screen for dietary habits contributing to oral disease.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                    <!-- 3-Day Diet History -->
+                    <div class="bg-white border border-charcoal/10 rounded-xl overflow-hidden vintage-shadow flex flex-col h-full">
+                        <div class="bg-charcoal text-alabaster p-6">
+                            <h3 class="font-serif text-xl font-bold">The 3-Day Diet History</h3>
+                            <p class="text-sm mt-2 opacity-80">A comprehensive tracking method.</p>
+                        </div>
+                        <div class="p-6 flex-grow">
+                            <p class="text-sm leading-relaxed mb-4">
+                                You will complete a simple diary mapping your intake over three days. We look at the oral retentiveness of cariogenic foods and the length of time food debris with fermentable carbohydrates remains on the teeth.
+                            </p>
+                            <ul class="list-disc pl-5 text-sm space-y-2 text-charcoal/80 mb-6">
+                                <li>Record all beverages (water, coffee, tea, sports drinks, sodas).</li>
+                                <li>Include all added items (honey, sugar, butter).</li>
+                                <li>Note exact times to evaluate oral clearance rates.</li>
+                            </ul>
+                        </div>
+                        <div class="p-6 bg-gray-50 border-t border-charcoal/5 mt-auto">
+                            <a href="https://my.clevelandclinic.org/-/scassets/files/org/functional-medicine/3-day-diet-history.pdf?la=en" target="_blank" rel="noopener noreferrer" class="text-teal font-semibold hover:text-charcoal transition-colors flex items-center">
+                                Download Diet Diary Template
+                                <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- 15-Item FFQ -->
+                    <div class="bg-white border border-charcoal/10 rounded-xl overflow-hidden vintage-shadow flex flex-col h-full">
+                        <div class="bg-mustard text-charcoal p-6">
+                            <h3 class="font-serif text-xl font-bold">The 15-Item FFQ</h3>
+                            <p class="text-sm mt-2 font-medium opacity-90">Food Frequency Questionnaire Screening</p>
+                        </div>
+                        <div class="p-6 flex-grow">
+                            <p class="text-sm leading-relaxed mb-4">
+                                A validated tool specifically designed as a screening method for dietary habits contributing to periodontal disease.
+                            </p>
+                            <p class="text-sm leading-relaxed mb-4 text-charcoal/80">
+                                By exploring the correlation between diet, periodontal inflammation, and the risk of periodontal disease, this questionnaire allows our clinical team to create a highly personalized nutrition intervention plan.
+                            </p>
+                        </div>
+                        <div class="p-6 bg-gray-50 border-t border-charcoal/5 mt-auto">
+                            <a href="https://www.epic-norfolk.org.uk/images/ffq.pdf" target="_blank" rel="noopener noreferrer" class="text-teal font-semibold hover:text-charcoal transition-colors flex items-center">
+                                Preview the Questionnaire
+                                <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 5: Collaborative Care & Clinical Standards -->
+        <div id="hdn-standards" class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col-reverse md:flex-row items-center gap-12">
+                    <div class="md:w-1/2">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-alabaster p-6 rounded-lg text-center border border-charcoal/5">
+                                <span class="block text-3xl font-bold text-teal mb-2">D1310</span>
+                                <span class="text-xs uppercase tracking-wider font-semibold">Insurance Code</span>
+                                <p class="text-xs text-charcoal/70 mt-2">Nutritional counseling for control of dental disease.</p>
+                            </div>
+                            <div class="bg-alabaster p-6 rounded-lg text-center border border-charcoal/5">
+                                <span class="block text-3xl font-bold text-mustard mb-2">AAPD</span>
+                                <span class="text-xs uppercase tracking-wider font-semibold">Guidelines</span>
+                                <p class="text-xs text-charcoal/70 mt-2">Adhering to strict pediatric dietary standards.</p>
+                            </div>
+                            <div class="bg-alabaster p-6 rounded-lg text-center border border-charcoal/5 col-span-2">
+                                <span class="block text-xl font-serif font-bold text-charcoal mb-2">Interprofessional Collaboration</span>
+                                <p class="text-sm text-charcoal/80">We coordinate closely with primary care physicians and registered dietitians to ensure comprehensive systemic care.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="md:w-1/2 space-y-6">
+                        <h2 class="font-serif text-3xl md:text-4xl font-bold text-charcoal">Clinical Standards & Collaborative Care</h2>
+                        <p class="text-lg font-light leading-relaxed">
+                            Dietitians and oral health professionals working together achieve the best outcomes. Under evidence-based collaborative care models, we treat our patients as the key participants in their own care plans.
+                        </p>
+                        <p class="text-sm opacity-80">
+                            Whether it is navigating billing codes like D1310 to optimize your insurance coverage, or utilizing the latest guidelines from the FDI World Dental Federation on reducing dietary free sugars, our practice ensures your treatment is rooted in the highest contemporary scientific standards.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 6: Contact & Consultation -->
+        <div id="hdn-contact" class="py-24 bg-charcoal text-alabaster">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto bg-white/5 backdrop-blur-lg border border-white/10 p-8 md:p-12 rounded-2xl shadow-2xl">
+                    <div class="text-center mb-10">
+                        <h2 class="font-serif text-3xl md:text-4xl font-bold text-mustard mb-4">Start Your Health Journey</h2>
+                        <p class="text-sm md:text-base font-light opacity-90">Schedule a nutritional counseling session to proactively manage your oral and systemic health.</p>
+                    </div>
+                    
+                    <form id="appointment-form" class="space-y-6" onsubmit="handleFormSubmit(event)">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-xs uppercase tracking-wider font-semibold mb-2 opacity-80" for="first-name">First Name</label>
+                                <input class="w-full bg-alabaster/10 border border-alabaster/20 rounded px-4 py-3 text-alabaster placeholder-alabaster/40 focus:outline-none focus:border-mustard focus:ring-1 focus:ring-mustard transition-colors" type="text" id="first-name" name="first_name" placeholder="Jane" required>
+                            </div>
+                            <div>
+                                <label class="block text-xs uppercase tracking-wider font-semibold mb-2 opacity-80" for="last-name">Last Name</label>
+                                <input class="w-full bg-alabaster/10 border border-alabaster/20 rounded px-4 py-3 text-alabaster placeholder-alabaster/40 focus:outline-none focus:border-mustard focus:ring-1 focus:ring-mustard transition-colors" type="text" id="last-name" name="last_name" placeholder="Doe" required>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-xs uppercase tracking-wider font-semibold mb-2 opacity-80" for="email">Email Address</label>
+                                <input class="w-full bg-alabaster/10 border border-alabaster/20 rounded px-4 py-3 text-alabaster placeholder-alabaster/40 focus:outline-none focus:border-mustard focus:ring-1 focus:ring-mustard transition-colors" type="email" id="email" name="email" placeholder="jane@example.com" required>
+                            </div>
+                            <div>
+                                <label class="block text-xs uppercase tracking-wider font-semibold mb-2 opacity-80" for="phone">Phone Number</label>
+                                <input class="w-full bg-alabaster/10 border border-alabaster/20 rounded px-4 py-3 text-alabaster placeholder-alabaster/40 focus:outline-none focus:border-mustard focus:ring-1 focus:ring-mustard transition-colors" type="tel" id="phone" name="phone" placeholder="(555) 123-4567" required>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider font-semibold mb-2 opacity-80" for="message">How can we help you?</label>
+                            <textarea class="w-full bg-alabaster/10 border border-alabaster/20 rounded px-4 py-3 text-alabaster placeholder-alabaster/40 focus:outline-none focus:border-mustard focus:ring-1 focus:ring-mustard transition-colors h-32 resize-none" id="message" name="message" placeholder="I would like to schedule a dietary risk assessment..."></textarea>
+                        </div>
+
+                        <div class="text-center pt-4">
+                            <button type="submit" id="submit-btn" class="w-full md:w-auto bg-mustard text-charcoal font-bold text-lg py-4 px-12 rounded hover:bg-yellow-500 hover:shadow-[0_0_15px_rgba(224,169,109,0.4)] transform hover:-translate-y-0.5 transition-all duration-200">
+                                Request Appointment
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Diet Specific Footer -->
+        <div class="bg-[#242F35] py-12 text-alabaster/60 border-t border-white/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="text-center md:text-left">
+                    <span class="font-serif text-xl font-bold text-teal block mb-2">Heritage<span class="text-mustard">Dental</span> Nutrition</span>
+                    <p class="text-sm">Evidence-based nutritional counseling for oral health.</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="hover:text-mustard transition-colors text-sm">Privacy Policy</a>
+                    <a href="#" class="hover:text-mustard transition-colors text-sm">Terms of Service</a>
+                    <a href="#" class="hover:text-mustard transition-colors text-sm">Patient Portal</a>
+                </div>
+                <div class="text-sm text-center md:text-right">
+                    <p>&copy; 2026 Heritage Dental Practice.</p>
+                    <p>All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 6: ORAL SCREENING -->
+    <section id="oral-screening" class="page-section min-h-screen bg-os-bglight text-gray-800 font-sans antialiased overflow-x-hidden pb-0">
+        <!-- Navigation -->
+        <nav class="fixed w-full bg-white shadow-md z-[60] transition-all duration-300">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between h-20 items-center">
+                    <div class="flex-shrink-0 flex items-center gap-4">
+                        <a href="#services" class="text-gray-500 hover:text-os-teal transition-colors" title="Back to Clinical Care">
+                            <i class="fas fa-arrow-left text-xl"></i>
+                        </a>
+                        <div class="flex items-center gap-2 cursor-pointer" onclick="document.getElementById('os-hero').scrollIntoView({behavior: 'smooth'})">
+                            <svg class="w-8 h-8 text-os-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                            <span class="font-bold text-xl text-os-primary tracking-tight">Public Health Dentistry</span>
+                        </div>
+                    </div>
+                    <!-- Desktop Menu -->
+                    <div class="hidden md:flex space-x-8 items-center">
+                        <button onclick="document.getElementById('os-reality').scrollIntoView({behavior: 'smooth'})" class="text-gray-600 hover:text-os-secondary font-medium transition-colors focus:outline-none">The Reality</button>
+                        <button onclick="document.getElementById('os-risks').scrollIntoView({behavior: 'smooth'})" class="text-gray-600 hover:text-os-secondary font-medium transition-colors focus:outline-none">Know the Risks</button>
+                        <button onclick="document.getElementById('os-screening-process').scrollIntoView({behavior: 'smooth'})" class="text-gray-600 hover:text-os-secondary font-medium transition-colors focus:outline-none">The Screening</button>
+                        <button onclick="document.getElementById('os-research').scrollIntoView({behavior: 'smooth'})" class="text-gray-600 hover:text-os-secondary font-medium transition-colors focus:outline-none">Future Tech</button>
+                        <button onclick="openOsModal(event)" class="bg-os-accent hover:bg-red-800 text-white px-6 py-2.5 rounded-full font-semibold shadow-md transition-transform hover:-translate-y-0.5 focus:outline-none">Book Appointment</button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- 1. Hero Section -->
+        <div id="os-hero" class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 bg-os-primary overflow-hidden">
+            <div class="absolute inset-0 opacity-10">
+                <svg class="h-full w-full" xmlns="http://www.w3.org/2000/svg" width="100" height="100"><defs><pattern id="os-pattern" patternUnits="userSpaceOnUse" width="20" height="20" patternTransform="scale(2) rotate(0)"><rect x="0" y="0" width="100%" height="100%" fill="none"/><path d="M 10,-2.55e-7 V 20 Z M -1.1677362e-8,10 H 20 Z" stroke="currentColor" stroke-width="0.5" fill="none"/></pattern></defs><rect width="800%" height="800%" transform="translate(0,0)" fill="url(#os-pattern)"/></svg>
+            </div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+                <span class="text-os-teal font-semibold tracking-wider uppercase text-sm mb-4 block">Public Health Outreach Initiative</span>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
+                    Early Detection <span class="text-transparent bg-clip-text bg-gradient-to-r from-os-teal to-os-secondary">Saves Lives.</span><br>
+                    A Guide to Oral Cancer Screening.
+                </h1>
+                <p class="mt-4 text-xl text-gray-300 max-w-3xl mx-auto mb-10 leading-relaxed">
+                    Oral cancer includes cancers of the mouth and pharynx. Early detection of oral potentially malignant disorders (OPMD) and oral squamous cell carcinoma (OSCC) can improve patient prognosis.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <button onclick="document.getElementById('os-risks').scrollIntoView({behavior: 'smooth'})" class="bg-os-accent hover:bg-red-800 text-white px-8 py-4 rounded-full font-semibold text-lg shadow-lg transition-all hover:-translate-y-1 focus:outline-none">
+                        Learn the Risk Factors
+                    </button>
+                    <button onclick="document.getElementById('os-screening-process').scrollIntoView({behavior: 'smooth'})" class="bg-white text-os-primary hover:bg-gray-100 px-8 py-4 rounded-full font-semibold text-lg shadow-lg transition-all hover:-translate-y-1 focus:outline-none">
+                        What to Expect
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. The Reality of Oral Cancer (Statistics) -->
+        <div id="os-reality" class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-3xl font-bold text-os-primary mb-4">The Reality of Oral Cancer</h2>
+                    <p class="text-gray-600 text-lg">Squamous cell carcinoma (SCC) is the most common malignancy in the oral cavity (OC) and oropharynx (OP), accounting for 90% of cancers of the head and neck. Understanding the statistics highlights the critical need for regular screenings.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Stat 1 -->
+                    <div class="bg-os-bglight p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+                        <div class="w-14 h-14 bg-blue-100 rounded-full flex items-center justify-center mb-6">
+                            <svg class="w-7 h-7 text-os-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                        </div>
+                        <h3 class="text-4xl font-bold text-os-primary mb-2">53,000</h3>
+                        <p class="text-gray-600 font-medium mb-3">Diagnosed Annually</p>
+                        <p class="text-sm text-gray-500">Approximately 53,000 people will be diagnosed with oral cancer each year in the U.S., accounting for roughly 3% of all new cancers diagnosed annually.</p>
+                    </div>
+                    
+                    <!-- Stat 2 -->
+                    <div class="bg-os-bglight p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+                        <div class="w-14 h-14 bg-os-teal/20 rounded-full flex items-center justify-center mb-6">
+                            <svg class="w-7 h-7 text-os-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                        </div>
+                        <h3 class="text-4xl font-bold text-os-primary mb-2">85%</h3>
+                        <p class="text-gray-600 font-medium mb-3">Early Survival Rate</p>
+                        <p class="text-sm text-gray-500">The 5-year relative survival rate for those with localized disease at diagnosis is 85%, emphasizing the power of early detection.</p>
+                    </div>
+
+                    <!-- Stat 3 -->
+                    <div class="bg-os-bglight p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow border-t-4 border-t-os-accent">
+                        <div class="w-14 h-14 bg-red-100 rounded-full flex items-center justify-center mb-6">
+                            <svg class="w-7 h-7 text-os-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                        </div>
+                        <h3 class="text-4xl font-bold text-os-accent mb-2">40%</h3>
+                        <p class="text-gray-600 font-medium mb-3">Late Survival Rate</p>
+                        <p class="text-sm text-gray-500">Survival drops dramatically to only 40% in patients whose cancer has metastasized before being diagnosed and treated.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Know the Risks -->
+        <div id="os-risks" class="py-20 bg-os-bglight border-y border-gray-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row gap-12 items-center">
+                    <div class="md:w-1/3">
+                        <h2 class="text-3xl font-bold text-os-primary mb-6">Know the Risk Factors</h2>
+                        <p class="text-gray-600 mb-6 leading-relaxed">
+                            Oral cancer risks were once very predictable, primarily affecting older males with a history of tobacco and alcohol use. Today, the epidemiological landscape is shifting. Empowering yourself with knowledge is your first line of defense.
+                        </p>
+                        <div class="bg-white border border-red-100 p-4 rounded-lg shadow-sm">
+                            <p class="text-sm text-os-accent font-semibold flex items-center gap-2">
+                                <svg class="w-6 h-6 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                See a dentist or physician if any sore, irritation, lump, or thick patch lasts for more than 2 weeks.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="md:w-2/3 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <!-- Risk: Tobacco & Alcohol -->
+                        <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-lg transition-all hover:-translate-y-1">
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="p-3 bg-red-50 text-os-accent rounded-lg">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                                </div>
+                                <h4 class="text-lg font-bold text-os-primary">Tobacco & Alcohol</h4>
+                            </div>
+                            <p class="text-gray-600 text-sm">Tobacco use of any kind puts you at risk. Heavy alcohol use also increases your chances. <strong>Using tobacco plus alcohol poses a much greater risk than using either substance alone.</strong></p>
+                        </div>
+
+                        <!-- Risk: HPV -->
+                        <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-lg transition-all hover:-translate-y-1">
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="p-3 bg-os-teal/10 text-os-teal rounded-lg">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                                </div>
+                                <h4 class="text-lg font-bold text-os-primary">HPV Infection</h4>
+                            </div>
+                            <p class="text-gray-600 text-sm">Oral cancer is the most common cancer linked to human papillomavirus (HPV). Because of HPV, we are now seeing oral cancer in patients who are in their 20s and 30s who have no history of tobacco use.</p>
+                        </div>
+
+                        <!-- Risk: Age -->
+                        <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-lg transition-all hover:-translate-y-1">
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="p-3 bg-blue-50 text-os-secondary rounded-lg">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                </div>
+                                <h4 class="text-lg font-bold text-os-primary">Age</h4>
+                            </div>
+                            <p class="text-gray-600 text-sm">Risk increases with age. Oral cancer most often occurs in people over the age of 40, though the demographic is shifting due to the rise in HPV-related cases.</p>
+                        </div>
+
+                        <!-- Risk: Sun Exposure -->
+                        <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-lg transition-all hover:-translate-y-1">
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="p-3 bg-yellow-50 text-yellow-600 rounded-lg">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                                </div>
+                                <h4 class="text-lg font-bold text-os-primary">Sun Exposure</h4>
+                            </div>
+                            <p class="text-gray-600 text-sm">Cancer of the lip can be caused by sun exposure. Prolonged, unprotected exposure increases the risk, making protective lip balms with SPF highly recommended.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. What to Expect: The Screening Process -->
+        <div id="os-screening-process" class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-3xl font-bold text-os-primary mb-4">What to Expect During a Screening</h2>
+                    <p class="text-gray-600 text-lg">A thorough oral cancer screening can be completed in less than two minutes. The ADA guideline prioritizes a thorough clinical exam over vital staining in early oral cancer detection.</p>
+                </div>
+
+                <div class="relative">
+                    <!-- Timeline Line -->
+                    <div class="hidden md:block absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-os-teal/20 rounded-full"></div>
+
+                    <!-- Step 1 -->
+                    <div class="relative flex flex-col md:flex-row items-center justify-between mb-12 group">
+                        <div class="md:w-5/12 mb-6 md:mb-0 md:text-right pr-0 md:pr-8">
+                            <h3 class="text-xl font-bold text-os-primary mb-2">Extraoral Palpation</h3>
+                            <p class="text-gray-600">The neck from the jawline to the clavicle should be palpated lightly. Cancer-involved lymph nodes are hard to miss. They are hard as a rock, and only the skin will move when touched.</p>
+                        </div>
+                        <div class="absolute left-1/2 transform -translate-x-1/2 w-10 h-10 rounded-full bg-os-secondary border-4 border-white text-white font-bold flex items-center justify-center z-10 shadow-md group-hover:scale-110 transition-transform">1</div>
+                        <div class="md:w-5/12 pl-0 md:pl-8">
+                            <div class="bg-os-bglight rounded-lg p-1 opacity-80 mix-blend-multiply">
+                               <div class="h-24 bg-blue-50 rounded border border-blue-100 flex items-center justify-center text-os-secondary">
+                                   <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                               </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="relative flex flex-col md:flex-row items-center justify-between mb-12 group">
+                        <div class="md:w-5/12 mb-6 md:mb-0 order-2 md:order-1 pr-0 md:pr-8">
+                             <div class="bg-os-bglight rounded-lg p-1 opacity-80 mix-blend-multiply">
+                               <div class="h-24 bg-teal-50 rounded border border-teal-100 flex items-center justify-center text-os-teal">
+                                   <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                               </div>
+                            </div>
+                        </div>
+                        <div class="absolute left-1/2 transform -translate-x-1/2 w-10 h-10 rounded-full bg-os-teal border-4 border-white text-white font-bold flex items-center justify-center z-10 shadow-md group-hover:scale-110 transition-transform order-1 md:order-2">2</div>
+                        <div class="md:w-5/12 pl-0 md:pl-8 order-3">
+                            <h3 class="text-xl font-bold text-os-primary mb-2">The Tongue Assessment</h3>
+                            <p class="text-gray-600">Patients should be instructed to stick their tongue out as far as they can and move it left to right. The tongue is then grasped using a piece of gauze and gently pulled so that the ventrolateral borders can be checked.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="relative flex flex-col md:flex-row items-center justify-between group">
+                        <div class="md:w-5/12 mb-6 md:mb-0 md:text-right pr-0 md:pr-8">
+                            <h3 class="text-xl font-bold text-os-primary mb-2">Intraoral Inspection</h3>
+                            <p class="text-gray-600">Lastly, ask the patient to say, “AAAHHH,” so the oropharynx can be inspected. The practitioner will also inspect the floor of the mouth and cheeks, looking for red/white patches or tissue thickening.</p>
+                        </div>
+                        <div class="absolute left-1/2 transform -translate-x-1/2 w-10 h-10 rounded-full bg-os-primary border-4 border-white text-white font-bold flex items-center justify-center z-10 shadow-md group-hover:scale-110 transition-transform">3</div>
+                        <div class="md:w-5/12 pl-0 md:pl-8">
+                             <div class="bg-os-bglight rounded-lg p-1 opacity-80 mix-blend-multiply">
+                               <div class="h-24 bg-gray-100 rounded border border-gray-200 flex items-center justify-center text-gray-500">
+                                   <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                               </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                
+                <div class="mt-16 text-center">
+                    <div class="inline-block bg-yellow-50 border border-yellow-200 p-5 rounded-xl max-w-4xl shadow-sm">
+                        <p class="text-sm md:text-base text-yellow-800"><strong>Note:</strong> Any lesion, sore or irregularity that is unilateral and does not resolve within two weeks should be sent for biopsy. A biopsy is the only way to confirm a cancer diagnosis.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. The Frontier of Detection (Technology & Research) -->
+        <div id="os-research" class="py-20 bg-os-primary text-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col lg:flex-row gap-12 items-center">
+                    <div class="lg:w-1/2">
+                        <h2 class="text-3xl font-bold mb-6">The Frontier of Detection</h2>
+                        <p class="text-gray-300 mb-6 text-lg leading-relaxed">
+                            The diagnostic paradigm for malignancies of the oral cavity and oropharynx is undergoing a significant transformation, driven by evolving epidemiological trends, advancements in liquid biopsy technologies, and a refined understanding of the molecular pathways governing carcinogenesis.
+                        </p>
+                        <ul class="space-y-4">
+                            <li class="flex items-start gap-3">
+                                <svg class="w-6 h-6 text-os-teal flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                <div>
+                                    <strong class="block text-lg">Salivary Biomarkers</strong>
+                                    <span class="text-gray-400 text-sm">In recent years, saliva has evolved as a potential, non-invasive diagnostic biofluid for the identification of OSCC-related biomarkers. Saliva contains a wide variety of biomolecules, including proteins, DNA, and RNA.</span>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="w-6 h-6 text-os-teal flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                <div>
+                                    <strong class="block text-lg">Liquid Biopsies</strong>
+                                    <span class="text-gray-400 text-sm">Advances in serum and salivary liquid biopsies are shifting the epidemiological landscape, particularly in tracking HPV-associated oropharyngeal cancers in populations without traditional risk factors.</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="lg:w-1/2 w-full">
+                        <div class="bg-white/10 p-8 rounded-2xl border border-white/20 backdrop-blur-sm">
+                            <h3 class="text-xl font-semibold mb-4 text-os-teal">Academic Rigor in Public Health</h3>
+                            <p class="text-sm text-gray-300 mb-6">Our protocols are strictly informed by systematic reviews, the Cochrane Database, and the ADA Living Guideline Program.</p>
+                            
+                            <div class="bg-os-primary p-5 rounded-xl border border-white/10 shadow-inner">
+                                <p class="italic text-sm text-gray-300 leading-relaxed">
+                                    "Despite the accessibility of the oral cavity for routine inspection, a persistently high percentage of squamous cell carcinomas are diagnosed at advanced stages, which correlates directly with increased morbidity and a significant reduction in five-year survival rates. The urgency of standardizing screening protocols is punctuated by the rising incidence of human papillomavirus (HPV) related oropharyngeal cancers..."
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. Footer & Resources -->
+        <div class="bg-gray-900 text-gray-300 py-12 border-t border-gray-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="text-white text-lg font-bold mb-4 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-os-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+                        Public Health Dentistry
+                    </h4>
+                    <p class="text-sm mb-2">GDCH Jamnagar</p>
+                    <p class="text-sm mb-4">Dedicated to early detection and community oral health education.</p>
+                    <button onclick="openOsModal(event)" class="inline-block border border-os-teal text-os-teal hover:bg-os-teal hover:text-white px-4 py-2 rounded transition-colors text-sm font-medium focus:outline-none">Book Appointment</button>
+                </div>
+
+                <!-- External Resources -->
+                <div>
+                    <h4 class="text-white text-lg font-bold mb-4">Trusted Resources</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="https://www.ada.org" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">American Dental Association (ADA)</a></li>
+                        <li><a href="https://www.cdc.gov/cancer" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">CDC - Cancer Prevention</a></li>
+                        <li><a href="https://oralcancerfoundation.org" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Oral Cancer Foundation</a></li>
+                        <li><a href="https://www.nidcr.nih.gov/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">National Institute of Dental and Craniofacial Research</a></li>
+                    </ul>
+                </div>
+
+                <!-- Disclaimer -->
+                <div>
+                    <h4 class="text-white text-lg font-bold mb-4">Medical Disclaimer</h4>
+                    <p class="text-xs text-gray-400 leading-relaxed">
+                        The information provided on this website is for educational and public health awareness purposes only. It is not intended to be a substitute for professional medical advice, diagnosis, or treatment. Always seek the advice of your dentist, physician, or other qualified health provider with any questions you may have regarding a medical condition. A biopsy is the only definitive way to confirm a cancer diagnosis.
+                    </p>
+                </div>
+                
+            </div>
+            
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-8 border-t border-gray-800 text-center text-sm text-gray-500">
+                &copy; 2026 Public Health Dentistry Outreach. All rights reserved. Early Detection Saves Lives.
+            </div>
+        </div>
+
+        <!-- Appointment Modal for Oral Screening -->
+        <div id="osAppointmentModal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/50 backdrop-blur-sm transition-opacity">
+            <div class="bg-white rounded-2xl shadow-xl w-full max-w-md p-6 m-4 transform scale-95 transition-transform duration-300" id="osModalContent">
+                <div class="flex justify-between items-center mb-5">
+                    <h3 class="text-2xl font-bold text-os-primary">Book Appointment</h3>
+                    <button onclick="closeOsModal()" class="text-gray-400 hover:text-gray-600 transition-colors focus:outline-none">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+                
+                <form id="osAppointmentForm" onsubmit="submitOsForm(event)">
+                    <div class="mb-4">
+                        <label for="os-name" class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                        <input type="text" id="os-name" required placeholder="John Doe" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-os-secondary focus:border-os-secondary outline-none transition-all">
+                    </div>
+                    <div class="mb-4">
+                        <label for="os-phone" class="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
+                        <input type="tel" id="os-phone" required placeholder="(555) 000-0000" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-os-secondary focus:border-os-secondary outline-none transition-all">
+                    </div>
+                    <div class="mb-6">
+                        <label for="os-reason" class="block text-sm font-medium text-gray-700 mb-1">Reason for Visit</label>
+                        <input type="text" id="os-reason" value="Oral Screening" readonly class="w-full px-4 py-2 bg-gray-50 border border-gray-300 text-gray-600 rounded-lg focus:outline-none cursor-not-allowed">
+                    </div>
+                    <button type="submit" class="w-full bg-os-accent hover:bg-red-800 text-white font-semibold py-3 rounded-lg shadow-md transition-colors focus:outline-none">
+                        Confirm Booking
+                    </button>
+                </form>
+
+                <!-- Success Message (Hidden by default) -->
+                <div id="osSuccessMessage" class="hidden flex-col items-center justify-center py-6">
+                    <div class="w-16 h-16 bg-green-100 text-green-500 rounded-full flex items-center justify-center mb-4">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                    </div>
+                    <p class="text-lg font-semibold text-gray-800 text-center">Appointment Requested!</p>
+                    <p class="text-sm text-gray-500 text-center mt-2">We will contact you shortly to confirm your time.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 7: TOBACCO CESSATION (BREATHEFREE) -->
+    <section id="tobacco-cessation" class="page-section min-h-screen bg-slate-50 text-slate-800 font-sans antialiased flex flex-col pb-0">
+        <!-- Navigation -->
+        <nav class="bg-white/80 backdrop-blur-md border-b border-slate-200 sticky top-0 z-[60] transition-all">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between h-16 items-center">
+                    <div class="flex items-center gap-4">
+                        <a href="#services" class="text-slate-500 hover:text-tc-brand-600 transition-colors" title="Back to Clinical Care">
+                            <i class="fas fa-arrow-left text-xl"></i>
+                        </a>
+                        <div class="flex items-center gap-2 text-tc-brand-600 font-bold text-xl tracking-tight cursor-pointer" onclick="document.getElementById('tc-home').scrollIntoView({behavior: 'smooth'})">
+                            <i data-lucide="leaf" class="h-6 w-6"></i>
+                            BreatheFree
+                        </div>
+                    </div>
+                    <div class="hidden md:flex space-x-8">
+                        <button onclick="document.getElementById('tc-risks').scrollIntoView({behavior: 'smooth'})" class="text-slate-600 hover:text-tc-brand-600 font-medium transition-colors focus:outline-none">Health Risks</button>
+                        <button onclick="document.getElementById('tc-benefits').scrollIntoView({behavior: 'smooth'})" class="text-slate-600 hover:text-tc-brand-600 font-medium transition-colors focus:outline-none">Healing Timeline</button>
+                        <button onclick="document.getElementById('tc-withdrawal').scrollIntoView({behavior: 'smooth'})" class="text-slate-600 hover:text-tc-brand-600 font-medium transition-colors focus:outline-none">Withdrawal</button>
+                        <button onclick="document.getElementById('tc-tools').scrollIntoView({behavior: 'smooth'})" class="text-slate-600 hover:text-tc-brand-600 font-medium transition-colors focus:outline-none">Tools</button>
+                    </div>
+                    <button onclick="document.getElementById('tc-tools').scrollIntoView({behavior: 'smooth'})" class="bg-tc-brand-600 text-white px-5 py-2 rounded-full font-medium hover:bg-tc-brand-700 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 focus:outline-none">
+                        Get Help
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <div id="tc-home" class="relative overflow-hidden bg-gradient-to-br from-tc-brand-50 to-emerald-50 pt-20 pb-32">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center md:text-left flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-sm font-semibold mb-4">
+                        <i data-lucide="heart-pulse" class="w-4 h-4"></i> You can do this.
+                    </div>
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 leading-tight">
+                        Take back control of your <span class="text-transparent bg-clip-text bg-gradient-to-r from-tc-brand-600 to-emerald-500">health and life.</span>
+                    </h1>
+                    <p class="text-lg text-slate-600 md:pr-10">
+                        Quitting smoking and tobacco is a journey. Build your personalized plan and connect with medical experts for professional guidance through BreatheFree.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start pt-4">
+                        <button onclick="document.getElementById('tc-tools').scrollIntoView({behavior: 'smooth'})" class="bg-tc-brand-600 text-white px-8 py-3.5 rounded-full font-bold text-lg hover:bg-tc-brand-700 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex items-center justify-center gap-2 focus:outline-none">
+                            Get Doctor Appointment <i data-lucide="phone-call" class="w-5 h-5"></i>
+                        </button>
+                        <button onclick="document.getElementById('tc-benefits').scrollIntoView({behavior: 'smooth'})" class="bg-white text-slate-700 border border-slate-200 px-8 py-3.5 rounded-full font-bold text-lg hover:bg-slate-50 hover:text-tc-brand-600 transition-colors flex items-center justify-center focus:outline-none">
+                            See Health Benefits
+                        </button>
+                    </div>
+                </div>
+                <div class="md:w-1/2 relative">
+                    <div class="w-full h-80 md:h-96 bg-white rounded-3xl shadow-xl p-8 relative overflow-hidden border border-slate-100">
+                        <div class="absolute -right-10 -top-10 w-40 h-40 bg-emerald-100 rounded-full blur-3xl opacity-60"></div>
+                        <div class="absolute -left-10 -bottom-10 w-40 h-40 bg-tc-brand-100 rounded-full blur-3xl opacity-60"></div>
+                        <div class="relative z-10 flex flex-col h-full justify-center items-center text-center space-y-6">
+                            <div class="w-20 h-20 bg-emerald-100 rounded-full flex items-center justify-center text-emerald-600 mb-2 shadow-inner">
+                                <i data-lucide="sun" class="w-10 h-10"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-slate-800">Every minute counts</h3>
+                            <p class="text-slate-500">Your body begins to heal just 20 minutes after your last cigarette or tobacco use.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Health Risks Section -->
+        <div id="tc-risks" class="py-24 bg-white border-b border-slate-100 overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-3xl font-bold text-slate-900 mb-4">How Tobacco Damages Your Body</h2>
+                    <p class="text-slate-600 text-lg">Tobacco smoke contains over 7,000 chemicals. Here is a chart showing how they attack almost every vital organ in your body.</p>
+                </div>
+
+                <div class="relative flex flex-col lg:flex-row items-center justify-center gap-12 lg:gap-0">
+                    
+                    <!-- Left Column (Brain, Lungs, Stomach) -->
+                    <div class="w-full lg:w-1/3 flex flex-col gap-10 lg:gap-16 relative z-10">
+                        <!-- Brain -->
+                        <div class="flex flex-col lg:flex-row-reverse items-center lg:items-start gap-4 group">
+                            <div class="w-14 h-14 shrink-0 bg-purple-100 text-purple-600 rounded-2xl flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform duration-300 group-hover:shadow-purple-200 group-hover:shadow-lg">
+                                <i data-lucide="brain" class="w-7 h-7"></i>
+                            </div>
+                            <div class="text-center lg:text-right">
+                                <h3 class="text-xl font-bold text-slate-800 mb-1">Brain</h3>
+                                <p class="text-slate-600 text-sm leading-relaxed">Increased risk of stroke, severe nicotine addiction, altered brain chemistry, and heightened anxiety and stress levels.</p>
+                            </div>
+                        </div>
+
+                        <!-- Lungs -->
+                        <div class="flex flex-col lg:flex-row-reverse items-center lg:items-start gap-4 group">
+                            <div class="w-14 h-14 shrink-0 bg-sky-100 text-sky-600 rounded-2xl flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform duration-300 group-hover:shadow-sky-200 group-hover:shadow-lg">
+                                <i data-lucide="wind" class="w-7 h-7"></i>
+                            </div>
+                            <div class="text-center lg:text-right">
+                                <h3 class="text-xl font-bold text-slate-800 mb-1">Lungs</h3>
+                                <p class="text-slate-600 text-sm leading-relaxed">Destroys air sacs causing irreversible COPD, emphysema, chronic bronchitis, and is the leading cause of lung cancer.</p>
+                            </div>
+                        </div>
+
+                        <!-- Stomach -->
+                        <div class="flex flex-col lg:flex-row-reverse items-center lg:items-start gap-4 group">
+                            <div class="w-14 h-14 shrink-0 bg-orange-100 text-orange-600 rounded-2xl flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform duration-300 group-hover:shadow-orange-200 group-hover:shadow-lg">
+                                <i data-lucide="activity" class="w-7 h-7"></i>
+                            </div>
+                            <div class="text-center lg:text-right">
+                                <h3 class="text-xl font-bold text-slate-800 mb-1">Digestive System</h3>
+                                <p class="text-slate-600 text-sm leading-relaxed">Increased risk of painful stomach ulcers, severe acid reflux, and highly dangerous cancers of the pancreas and colon.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Center Figure (Body Map Graphic) -->
+                    <div class="hidden lg:flex w-1/3 justify-center relative items-center min-h-[500px]">
+                        <div class="absolute inset-0 bg-tc-brand-50 rounded-full blur-3xl opacity-60 scale-150"></div>
+                        
+                        <div class="relative w-56 h-[450px]">
+                            <!-- Human outline using an inline SVG -->
+                            <svg viewBox="0 0 100 250" class="w-full h-full text-slate-200 drop-shadow-xl" fill="currentColor">
+                                <path d="M50 10 C38.9 10 30 18.9 30 30 C30 41.1 38.9 50 50 50 C61.1 50 70 41.1 70 30 C70 18.9 61.1 10 50 10 Z M50 55 C25 55 15 70 15 85 L15 150 C15 155.5 19.5 160 25 160 C30.5 160 35 155.5 35 150 L35 100 L40 100 L40 240 C40 245.5 44.5 250 50 250 C55.5 250 60 245.5 60 240 L60 100 L65 100 L65 150 C65 155.5 69.5 160 75 160 C80.5 160 85 155.5 85 150 L85 85 C85 70 75 55 50 55 Z" />
+                            </svg>
+                            
+                            <!-- Glowing dots on the body map mapped to specific organs -->
+                            <!-- Brain -->
+                            <div class="absolute w-4 h-4 bg-purple-500 rounded-full shadow-[0_0_15px_rgba(168,85,247,0.9)] animate-pulse" style="top: 10%; left: 50%; transform: translate(-50%, -50%);"></div>
+                            <!-- Mouth -->
+                            <div class="absolute w-4 h-4 bg-rose-500 rounded-full shadow-[0_0_15px_rgba(244,63,94,0.9)] animate-pulse" style="top: 18%; left: 50%; transform: translate(-50%, -50%);"></div>
+                            <!-- Lungs (Left and Right) -->
+                            <div class="absolute w-4 h-4 bg-sky-500 rounded-full shadow-[0_0_15px_rgba(14,165,233,0.9)] animate-pulse" style="top: 32%; left: 38%; transform: translate(-50%, -50%);"></div>
+                            <div class="absolute w-4 h-4 bg-sky-500 rounded-full shadow-[0_0_15px_rgba(14,165,233,0.9)] animate-pulse" style="top: 32%; left: 62%; transform: translate(-50%, -50%);"></div>
+                            <!-- Heart -->
+                            <div class="absolute w-4 h-4 bg-red-500 rounded-full shadow-[0_0_15px_rgba(239,68,68,0.9)] animate-pulse" style="top: 34%; left: 54%; transform: translate(-50%, -50%);"></div>
+                            <!-- Stomach -->
+                            <div class="absolute w-4 h-4 bg-orange-500 rounded-full shadow-[0_0_15px_rgba(249,115,22,0.9)] animate-pulse" style="top: 48%; left: 50%; transform: translate(-50%, -50%);"></div>
+                            <!-- Reproductive -->
+                            <div class="absolute w-4 h-4 bg-teal-500 rounded-full shadow-[0_0_15px_rgba(20,184,166,0.9)] animate-pulse" style="top: 60%; left: 50%; transform: translate(-50%, -50%);"></div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column (Mouth, Heart, Reproductive) -->
+                    <div class="w-full lg:w-1/3 flex flex-col gap-10 lg:gap-16 relative z-10">
+                        <!-- Mouth & Throat -->
+                        <div class="flex flex-col lg:flex-row items-center lg:items-start gap-4 group">
+                            <div class="w-14 h-14 shrink-0 bg-rose-100 text-rose-600 rounded-2xl flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform duration-300 group-hover:shadow-rose-200 group-hover:shadow-lg">
+                                <i data-lucide="frown" class="w-7 h-7"></i>
+                            </div>
+                            <div class="text-center lg:text-left">
+                                <h3 class="text-xl font-bold text-slate-800 mb-1">Mouth & Throat</h3>
+                                <p class="text-slate-600 text-sm leading-relaxed">Aggressive gum disease, premature tooth loss, bad breath, and extremely high risk of oral and throat cancers.</p>
+                            </div>
+                        </div>
+
+                        <!-- Heart -->
+                        <div class="flex flex-col lg:flex-row items-center lg:items-start gap-4 group">
+                            <div class="w-14 h-14 shrink-0 bg-red-100 text-red-600 rounded-2xl flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform duration-300 group-hover:shadow-red-200 group-hover:shadow-lg">
+                                <i data-lucide="heart-crack" class="w-7 h-7"></i>
+                            </div>
+                            <div class="text-center lg:text-left">
+                                <h3 class="text-xl font-bold text-slate-800 mb-1">Heart & Blood</h3>
+                                <p class="text-slate-600 text-sm leading-relaxed">Narrows arteries, dangerously raises blood pressure, and dramatically increases the risk of fatal heart attacks and clots.</p>
+                            </div>
+                        </div>
+
+                        <!-- Reproductive -->
+                        <div class="flex flex-col lg:flex-row items-center lg:items-start gap-4 group">
+                            <div class="w-14 h-14 shrink-0 bg-teal-100 text-teal-600 rounded-2xl flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform duration-300 group-hover:shadow-teal-200 group-hover:shadow-lg">
+                                <i data-lucide="baby" class="w-7 h-7"></i>
+                            </div>
+                            <div class="text-center lg:text-left">
+                                <h3 class="text-xl font-bold text-slate-800 mb-1">Reproductive System</h3>
+                                <p class="text-slate-600 text-sm leading-relaxed">Results in reduced fertility, erectile dysfunction, and severe complications during pregnancy for both mother and child.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Health Benefits Timeline Section -->
+        <div id="tc-benefits" class="py-24 bg-slate-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-3xl font-bold text-slate-900 mb-4">The Healing Timeline</h2>
+                    <p class="text-slate-600 text-lg">Watch how your body recovers when you stop tobacco. The benefits start almost immediately.</p>
+                </div>
+
+                <div class="relative max-w-4xl mx-auto">
+                    <div class="hidden md:block absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-slate-100"></div>
+
+                    <div class="space-y-12">
+                        <div class="relative flex flex-col md:flex-row items-center justify-between group">
+                            <div class="md:w-5/12 text-center md:text-right mb-4 md:mb-0 pr-0 md:pr-8">
+                                <h3 class="text-xl font-bold text-tc-brand-600">20 Minutes</h3>
+                                <p class="text-slate-600 mt-2">Your heart rate and blood pressure drop back to normal levels. The healing begins almost instantly.</p>
+                            </div>
+                            <div class="w-12 h-12 absolute left-1/2 transform -translate-x-1/2 -translate-y-4 md:translate-y-0 bg-white border-4 border-tc-brand-500 rounded-full flex items-center justify-center z-10 group-hover:scale-110 group-hover:bg-tc-brand-50 transition-all duration-300">
+                                <i data-lucide="activity" class="w-5 h-5 text-tc-brand-600"></i>
+                            </div>
+                            <div class="md:w-5/12 pl-0 md:pl-8"></div>
+                        </div>
+
+                        <div class="relative flex flex-col md:flex-row items-center justify-between group">
+                            <div class="md:w-5/12 pr-0 md:pr-8"></div>
+                            <div class="w-12 h-12 absolute left-1/2 transform -translate-x-1/2 -translate-y-4 md:translate-y-0 bg-white border-4 border-emerald-500 rounded-full flex items-center justify-center z-10 group-hover:scale-110 group-hover:bg-emerald-50 transition-all duration-300">
+                                <i data-lucide="droplets" class="w-5 h-5 text-emerald-600"></i>
+                            </div>
+                            <div class="md:w-5/12 text-center md:text-left mt-4 md:mt-0 pl-0 md:pl-8">
+                                <h3 class="text-xl font-bold text-emerald-600">12 Hours</h3>
+                                <p class="text-slate-600 mt-2">The carbon monoxide level in your blood drops to normal, allowing your organs to get the oxygen they need.</p>
+                            </div>
+                        </div>
+
+                        <div class="relative flex flex-col md:flex-row items-center justify-between group">
+                            <div class="md:w-5/12 text-center md:text-right mb-4 md:mb-0 pr-0 md:pr-8">
+                                <h3 class="text-xl font-bold text-tc-brand-600">24 Hours</h3>
+                                <p class="text-slate-600 mt-2">Nicotine levels drop to zero. Your risk of a heart attack already begins to decrease significantly.</p>
+                            </div>
+                            <div class="w-12 h-12 absolute left-1/2 transform -translate-x-1/2 -translate-y-4 md:translate-y-0 bg-white border-4 border-tc-brand-500 rounded-full flex items-center justify-center z-10 group-hover:scale-110 group-hover:bg-tc-brand-50 transition-all duration-300">
+                                <i data-lucide="lungs" class="w-5 h-5 text-tc-brand-600"></i>
+                            </div>
+                            <div class="md:w-5/12 pl-0 md:pl-8"></div>
+                        </div>
+
+                        <div class="relative flex flex-col md:flex-row items-center justify-between group">
+                            <div class="md:w-5/12 pr-0 md:pr-8"></div>
+                            <div class="w-12 h-12 absolute left-1/2 transform -translate-x-1/2 -translate-y-4 md:translate-y-0 bg-white border-4 border-emerald-500 rounded-full flex items-center justify-center z-10 group-hover:scale-110 group-hover:bg-emerald-50 transition-all duration-300">
+                                <i data-lucide="utensils" class="w-5 h-5 text-emerald-600"></i>
+                            </div>
+                            <div class="md:w-5/12 text-center md:text-left mt-4 md:mt-0 pl-0 md:pl-8">
+                                <h3 class="text-xl font-bold text-emerald-600">48 Hours</h3>
+                                <p class="text-slate-600 mt-2">Nerve endings start to regrow. Your sense of smell and taste begin to return to normal.</p>
+                            </div>
+                        </div>
+
+                        <div class="relative flex flex-col md:flex-row items-center justify-between group">
+                            <div class="md:w-5/12 text-center md:text-right mb-4 md:mb-0 pr-0 md:pr-8">
+                                <h3 class="text-xl font-bold text-tc-brand-600">2 Weeks to 3 Months</h3>
+                                <p class="text-slate-600 mt-2">Your circulation improves dramatically. Your lung function increases by up to 30%.</p>
+                            </div>
+                            <div class="w-12 h-12 absolute left-1/2 transform -translate-x-1/2 -translate-y-4 md:translate-y-0 bg-white border-4 border-tc-brand-500 rounded-full flex items-center justify-center z-10 group-hover:scale-110 group-hover:bg-tc-brand-50 transition-all duration-300">
+                                <i data-lucide="wind" class="w-5 h-5 text-tc-brand-600"></i>
+                            </div>
+                            <div class="md:w-5/12 pl-0 md:pl-8"></div>
+                        </div>
+                        
+                        <div class="relative flex flex-col md:flex-row items-center justify-between group">
+                            <div class="md:w-5/12 pr-0 md:pr-8"></div>
+                            <div class="w-12 h-12 absolute left-1/2 transform -translate-x-1/2 -translate-y-4 md:translate-y-0 bg-white border-4 border-emerald-500 rounded-full flex items-center justify-center z-10 group-hover:scale-110 group-hover:bg-emerald-50 transition-all duration-300">
+                                <i data-lucide="shield-plus" class="w-5 h-5 text-emerald-600"></i>
+                            </div>
+                            <div class="md:w-5/12 text-center md:text-left mt-4 md:mt-0 pl-0 md:pl-8">
+                                <h3 class="text-xl font-bold text-emerald-600">1 to 9 Months</h3>
+                                <p class="text-slate-600 mt-2">Coughing and shortness of breath decrease. Your body's ability to clear mucus improves.</p>
+                            </div>
+                        </div>
+
+                        <div class="relative flex flex-col md:flex-row items-center justify-between group">
+                            <div class="md:w-5/12 text-center md:text-right mb-4 md:mb-0 pr-0 md:pr-8">
+                                <h3 class="text-xl font-bold text-tc-brand-600">1 Year</h3>
+                                <p class="text-slate-600 mt-2">Your added risk of coronary heart disease is now half that of someone who still smokes.</p>
+                            </div>
+                            <div class="w-12 h-12 absolute left-1/2 transform -translate-x-1/2 -translate-y-4 md:translate-y-0 bg-white border-4 border-tc-brand-500 rounded-full flex items-center justify-center z-10 group-hover:scale-110 group-hover:bg-tc-brand-50 transition-all duration-300">
+                                <i data-lucide="heart" class="w-5 h-5 text-tc-brand-600"></i>
+                            </div>
+                            <div class="md:w-5/12 pl-0 md:pl-8"></div>
+                        </div>
+
+                        <div class="relative flex flex-col md:flex-row items-center justify-between group">
+                            <div class="md:w-5/12 pr-0 md:pr-8"></div>
+                            <div class="w-12 h-12 absolute left-1/2 transform -translate-x-1/2 -translate-y-4 md:translate-y-0 bg-white border-4 border-emerald-500 rounded-full flex items-center justify-center z-10 group-hover:scale-110 group-hover:bg-emerald-50 transition-all duration-300">
+                                <i data-lucide="brain" class="w-5 h-5 text-emerald-600"></i>
+                            </div>
+                            <div class="md:w-5/12 text-center md:text-left mt-4 md:mt-0 pl-0 md:pl-8">
+                                <h3 class="text-xl font-bold text-emerald-600">5 Years</h3>
+                                <p class="text-slate-600 mt-2">Risk of various cancers (mouth, throat, bladder) are cut in half. Stroke risk falls significantly.</p>
+                            </div>
+                        </div>
+
+                        <div class="relative flex flex-col md:flex-row items-center justify-between group">
+                            <div class="md:w-5/12 text-center md:text-right mb-4 md:mb-0 pr-0 md:pr-8">
+                                <h3 class="text-xl font-bold text-tc-brand-600">10 Years</h3>
+                                <p class="text-slate-600 mt-2">Your risk of dying from lung cancer is about half that of a person who is still smoking.</p>
+                            </div>
+                            <div class="w-12 h-12 absolute left-1/2 transform -translate-x-1/2 -translate-y-4 md:translate-y-0 bg-white border-4 border-tc-brand-500 rounded-full flex items-center justify-center z-10 group-hover:scale-110 group-hover:bg-tc-brand-50 transition-all duration-300">
+                                <i data-lucide="medal" class="w-5 h-5 text-tc-brand-600"></i>
+                            </div>
+                            <div class="md:w-5/12 pl-0 md:pl-8"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Withdrawal Symptoms Section -->
+        <div id="tc-withdrawal" class="py-24 bg-white border-t border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-3xl font-bold text-slate-900 mb-4">Managing Withdrawal Symptoms</h2>
+                    <p class="text-slate-600 text-lg">Your body is adjusting to life without nicotine. These symptoms are temporary signs of healing. Here is how to tackle them effectively.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Cravings -->
+                    <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 hover:shadow-md transition-shadow">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-lg flex items-center justify-center">
+                                <i data-lucide="flame" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-800">Intense Cravings</h3>
+                        </div>
+                        <p class="text-slate-600 text-sm mb-4">Urges to use tobacco are common but usually peak and pass within 3 to 5 minutes.</p>
+                        <div class="bg-amber-50 p-4 rounded-lg border border-amber-100">
+                            <h4 class="text-sm font-bold text-amber-800 mb-2">How to tackle it (The 4 D's):</h4>
+                            <ul class="text-sm text-amber-900 space-y-2">
+                                <li><strong class="font-semibold">Delay:</strong> Wait 10 minutes; the urge will often fade.</li>
+                                <li><strong class="font-semibold">Deep Breathe:</strong> Take slow, deep breaths to calm your nervous system.</li>
+                                <li><strong class="font-semibold">Drink Water:</strong> Sip slowly to keep your mouth busy.</li>
+                                <li><strong class="font-semibold">Distract:</strong> Go for a walk, listen to music, or call a friend.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Irritability -->
+                    <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 hover:shadow-md transition-shadow">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-12 h-12 bg-rose-100 text-rose-600 rounded-lg flex items-center justify-center">
+                                <i data-lucide="zap" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-800">Irritability & Mood Swings</h3>
+                        </div>
+                        <p class="text-slate-600 text-sm mb-4">You might feel on edge, easily frustrated, or unusually sad as your brain chemistry adjusts.</p>
+                        <div class="bg-rose-50 p-4 rounded-lg border border-rose-100">
+                            <h4 class="text-sm font-bold text-rose-800 mb-2">How to tackle it:</h4>
+                            <ul class="text-sm text-rose-900 space-y-2">
+                                <li>• Remind yourself (and your family) that this is a temporary phase.</li>
+                                <li>• Engage in light physical exercise like walking or yoga.</li>
+                                <li>• Reduce your caffeine intake, as it can increase jitters.</li>
+                                <li>• Practice mindfulness or take brief timeouts when overwhelmed.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Trouble Sleeping -->
+                    <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 hover:shadow-md transition-shadow">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-lg flex items-center justify-center">
+                                <i data-lucide="moon" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-800">Trouble Sleeping</h3>
+                        </div>
+                        <p class="text-slate-600 text-sm mb-4">Insomnia or disturbed sleep is very common in the first few weeks of quitting.</p>
+                        <div class="bg-indigo-50 p-4 rounded-lg border border-indigo-100">
+                            <h4 class="text-sm font-bold text-indigo-800 mb-2">How to tackle it:</h4>
+                            <ul class="text-sm text-indigo-900 space-y-2">
+                                <li>• Avoid heavy meals and caffeine in the late afternoon/evening.</li>
+                                <li>• Stick to a strict, relaxing bedtime routine.</li>
+                                <li>• Take a warm bath or shower before sleeping.</li>
+                                <li>• Turn off phone and TV screens an hour before bed.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Increased Appetite -->
+                    <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 hover:shadow-md transition-shadow">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-lg flex items-center justify-center">
+                                <i data-lucide="apple" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-800">Increased Appetite</h3>
+                        </div>
+                        <p class="text-slate-600 text-sm mb-4">Nicotine suppresses appetite. Quitting may make you feel hungrier or crave sweet things.</p>
+                        <div class="bg-emerald-50 p-4 rounded-lg border border-emerald-100">
+                            <h4 class="text-sm font-bold text-emerald-800 mb-2">How to tackle it:</h4>
+                            <ul class="text-sm text-emerald-900 space-y-2">
+                                <li>• Keep crunchy, healthy snacks handy (sugar-free gum, carrots, nuts).</li>
+                                <li>• Drink a large glass of water before meals to feel full faster.</li>
+                                <li>• Try eating smaller, more frequent meals.</li>
+                                <li>• Don't be too hard on yourself; beating tobacco is the #1 priority right now!</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tools Section (Calculators & Appointments) -->
+        <div id="tc-tools" class="py-24 bg-slate-50 border-t border-slate-200 flex-grow">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-3xl font-bold text-slate-900 mb-4">Equip Yourself for Success</h2>
+                    <p class="text-slate-600 text-lg">Calculate your savings and get a direct line to medical help.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    
+                    <!-- Tool 1: Savings Calculator -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 hover:shadow-lg transition-shadow duration-300">
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="bg-emerald-100 p-3 rounded-lg text-emerald-600">
+                                <i data-lucide="piggy-bank" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-slate-800">Savings Calculator</h3>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1">Packs/Units per day</label>
+                                <input type="number" id="calc-cigs" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-tc-brand-500 focus:border-tc-brand-500 outline-none transition-all" placeholder="e.g., 1" min="0.1" step="0.1">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1">Cost per Pack/Unit</label>
+                                <div class="relative">
+                                    <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-500">₹</span>
+                                    <input type="number" id="calc-cost" class="w-full pl-8 pr-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-tc-brand-500 focus:border-tc-brand-500 outline-none transition-all" placeholder="e.g., 350" step="0.01" min="0.1">
+                                </div>
+                            </div>
+                            <button onclick="calculateSavings()" class="w-full mt-4 bg-slate-800 text-white py-3 rounded-lg font-medium hover:bg-slate-900 transition-all duration-200 focus:outline-none">
+                                Calculate Total Savings
+                            </button>
+                        </div>
+
+                        <div id="calc-result-box" class="mt-6 hidden fade-in">
+                            <h4 class="font-bold text-slate-800 border-b border-slate-200 pb-2 mb-4">Your Potential Savings</h4>
+                            <div id="savings-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+                        </div>
+                    </div>
+
+                    <!-- Tool 2: Book Appointment -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 hover:shadow-lg transition-shadow duration-300">
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="bg-tc-brand-100 p-3 rounded-lg text-tc-brand-600">
+                                <i data-lucide="user-plus" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-slate-800">Doctor Consultation</h3>
+                        </div>
+                        <p class="text-slate-600 mb-6 text-sm">Fill in your details to book a consultation via WhatsApp.</p>
+                        
+                        <form id="quit-plan-form" class="space-y-4" onsubmit="handleQuitPlanSubmit(event)">
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1">Patient Name</label>
+                                <input type="text" id="plan-name" required class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-tc-brand-500 focus:border-tc-brand-500 outline-none transition-all" placeholder="Full Name">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1">Proposed Quit Date</label>
+                                <input type="date" id="plan-date" required class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-tc-brand-500 focus:border-tc-brand-500 outline-none transition-all cursor-pointer">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1">Reason for Quitting</label>
+                                <select id="plan-reason" required class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-tc-brand-500 focus:border-tc-brand-500 outline-none transition-all cursor-pointer">
+                                    <option value="" disabled selected>Select your primary motivation...</option>
+                                    <option value="Improve my health and live longer">Health & Longevity</option>
+                                    <option value="For my family and loved ones">Family & Loved Ones</option>
+                                    <option value="To save money for better things">Financial Reasons</option>
+                                    <option value="Break free from addiction">Freedom from Addiction</option>
+                                    <option value="Improve my appearance">Appearance (Skin/Teeth)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1">Main Trigger</label>
+                                <select id="plan-trigger" required class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-tc-brand-500 focus:border-tc-brand-500 outline-none transition-all cursor-pointer">
+                                    <option value="" disabled selected>Select your main trigger...</option>
+                                    <option value="Stress or Anxiety">Stress or Anxiety</option>
+                                    <option value="Social Gatherings">Social Gatherings</option>
+                                    <option value="Morning Routine">Morning Routine</option>
+                                    <option value="After Meals">After Meals</option>
+                                    <option value="Boredom">Boredom</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="w-full mt-4 bg-tc-brand-600 text-white py-3 rounded-lg font-medium hover:bg-tc-brand-700 hover:shadow-md transition-all duration-200 flex items-center justify-center gap-2 focus:outline-none">
+                                Get Doctor Appointment <i data-lucide="message-square" class="w-5 h-5"></i>
+                            </button>
+                        </form>
+                        
+                        <div id="plan-success-msg" class="mt-4 p-4 bg-tc-brand-50 text-tc-brand-800 rounded-lg text-sm text-center hidden fade-in border border-tc-brand-200"></div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- BreatheFree Footer -->
+        <div class="bg-slate-900 text-slate-400 py-12 mt-auto border-t border-slate-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid md:grid-cols-2 gap-8 mb-8 border-b border-slate-800 pb-8">
+                    <div>
+                        <div class="flex items-center gap-2 text-white font-bold text-xl tracking-tight mb-4">
+                            <i data-lucide="leaf" class="h-6 w-6 text-tc-brand-500"></i> BreatheFree
+                        </div>
+                        <p class="text-sm max-w-sm">Empowering individuals to break free from nicotine addiction through professional medical guidance and tracking.</p>
+                    </div>
+                    <div class="md:text-right flex flex-col md:items-end justify-center">
+                        <p class="text-white font-medium mb-2">Need immediate support?</p>
+                        <div class="text-tc-brand-400 text-lg font-bold leading-tight">
+                            Visit Public Health Dentistry Department,<br>GDCH Jamnagar
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-slate-800/50 rounded-lg p-4 text-xs leading-relaxed text-slate-500">
+                    <strong class="text-slate-300">Medical Disclaimer:</strong> This app facilitates connections but does not provide immediate emergency medical care. In case of emergency, call local medical authorities immediately.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Global Main Footer -->
+    <footer class="bg-dark text-slate-400 py-12 text-sm text-center border-t border-slate-800 relative z-10">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="w-12 h-12 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center text-xl mx-auto mb-6">
+                <i class="fas fa-tooth"></i>
+            </div>
+            <p class="mb-2 font-bold text-white text-base">Department of Public Health Dentistry</p>
+            <p class="mb-6">Government Dental College and Hospital, Jamnagar</p>
+            <div class="flex justify-center space-x-6 mb-8">
+                <a href="https://www.instagram.com/wohd_gdchj/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors text-lg"><i class="fab fa-instagram"></i></a>
+            </div>
+            <p>&copy; 2026 G. D. C. & H. - Jamnagar | All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Clinical Appointment Modal -->
+    <div id="clinicalAppointmentModal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-dark/80 backdrop-blur-sm transition-opacity">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-sm p-8 m-4 transform scale-95 transition-transform duration-300 relative" id="clinicalModalContent">
+            <button onclick="closeClinicalModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 transition-colors focus:outline-none">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+            <div class="text-center mb-6">
+                <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4 text-primary text-2xl">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-dark">Book Visit</h3>
+                <p class="text-sm text-slate-500 mt-1">Schedule your clinical treatment.</p>
+            </div>
+            
+            <form id="clinicalAppointmentForm" onsubmit="submitClinicalForm(event)">
+                <div class="space-y-4">
+                    <div>
+                        <label for="clinical-name" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Full Name</label>
+                        <input type="text" id="clinical-name" required placeholder="Enter your name" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all text-sm">
+                    </div>
+                    <div>
+                        <label for="clinical-phone" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Phone Number</label>
+                        <input type="tel" id="clinical-phone" required placeholder="Enter mobile number" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all text-sm">
+                    </div>
+                    <div>
+                        <label for="clinical-service" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Treatment Type</label>
+                        <input type="text" id="clinical-service" readonly class="w-full px-4 py-3 bg-slate-100 border border-slate-200 text-primary font-semibold rounded-xl focus:outline-none cursor-not-allowed text-sm">
+                    </div>
+                </div>
+                <button type="submit" class="w-full bg-primary hover:bg-indigo-700 text-white font-bold py-3.5 rounded-xl shadow-md transition-all mt-8 hover:-translate-y-0.5 focus:outline-none">
+                    Send Request to WhatsApp
+                </button>
+            </form>
+
+            <div id="clinicalSuccessMessage" class="hidden flex-col items-center justify-center py-6">
+                <div class="w-16 h-16 bg-green-100 text-green-500 rounded-full flex items-center justify-center mb-4">
+                    <i class="fas fa-check text-2xl"></i>
+                </div>
+                <p class="text-lg font-bold text-slate-800 text-center">Redirecting!</p>
+                <p class="text-sm text-slate-500 text-center mt-2">Opening WhatsApp to complete your booking...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Initialize Lucide icons on load
+        lucide.createIcons();
+
+        // Main SPA Router
+        function showPage() {
+            // Get hash or default to 'about'
+            let hash = window.location.hash ? window.location.hash.substring(1) : 'about';
+            
+            // Fallback if hash is invalid
+            const validPages = ['about', 'services', 'outreach', 'faculty', 'diet', 'dietary-counseling', 'oral-screening', 'tobacco-cessation'];
+            if (!validPages.includes(hash)) hash = 'about';
+            
+            // Hide/Show main department navigation based on section
+            const mainNav = document.getElementById('main-nav');
+            if (mainNav) {
+                if (hash === 'dietary-counseling' || hash === 'oral-screening' || hash === 'tobacco-cessation') {
+                    mainNav.classList.add('hidden');
+                } else {
+                    mainNav.classList.remove('hidden');
+                }
+            }
+            
+            // Hide all pages with animation
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+                setTimeout(() => {
+                    if(!section.classList.contains('active')) section.style.display = 'none';
+                }, 400); // Wait for fade out
+            });
+            
+            // Show target page
+            setTimeout(() => {
+                const targetSection = document.getElementById(hash);
+                if (targetSection) {
+                    targetSection.style.display = 'block';
+                    // Trigger reflow to restart animation
+                    void targetSection.offsetWidth; 
+                    targetSection.classList.add('active');
+                    
+                    // Re-initialize icons just in case
+                    lucide.createIcons();
+                }
+            }, 410);
+
+            // Update Nav Links (Indicator styling)
+            document.querySelectorAll('.nav-link').forEach(link => {
+                const targetHash = '#' + hash;
+                if (link.getAttribute('href') === targetHash || (!window.location.hash && link.getAttribute('href') === '#about')) {
+                    link.classList.add('text-primary', 'active');
+                    link.classList.remove('text-slate-500');
+                } else {
+                    link.classList.remove('text-primary', 'active');
+                    link.classList.add('text-slate-500');
+                }
+            });
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Listen for hash changes
+        window.addEventListener('hashchange', showPage);
+        
+        // Initial load
+        window.addEventListener('DOMContentLoaded', showPage);
+
+        // Heritage Dietary Section Mobile Menu Script
+        document.getElementById('hdn-mobile-menu-btn').addEventListener('click', function() {
+            var menu = document.getElementById('hdn-mobile-menu');
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+            } else {
+                menu.classList.add('hidden');
+            }
+        });
+
+        // Dietary Counseling Form Submit Handler
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const form = event.target;
+            const btn = document.getElementById('submit-btn');
+            const originalBtnText = btn.innerHTML;
+
+            // Visual feedback on button
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Redirecting...';
+            btn.disabled = true;
+            btn.classList.add('opacity-75', 'cursor-not-allowed');
+
+            const formData = new FormData(form);
+            const firstName = formData.get('first_name');
+            const lastName = formData.get('last_name');
+            const email = formData.get('email');
+            const phone = formData.get('phone');
+            const message = formData.get('message');
+
+            // Construct WhatsApp message
+            const waText = `*New Dietary Counseling Request*%0A%0A*Name:* ${firstName} ${lastName}%0A*Phone:* ${phone}%0A*Email:* ${email}%0A*Message:* ${message}`;
+            
+            // WhatsApp Number
+            const waNumber = "919328093013";
+            const waUrl = `https://wa.me/${waNumber}?text=${waText}`;
+
+            // Open WhatsApp in a new tab
+            window.open(waUrl, '_blank');
+
+            // Show Success Modal and Reset form
+            document.getElementById('success-modal').classList.remove('hidden');
+            form.reset();
+            
+            // Restore button state
+            btn.innerHTML = originalBtnText;
+            btn.disabled = false;
+            btn.classList.remove('opacity-75', 'cursor-not-allowed');
+        }
+
+        // Dietary Counseling Close Modal Handler
+        function closeModal() {
+            document.getElementById('success-modal').classList.add('hidden');
+        }
+
+        // Clinical Services Modal Scripts
+        const clinicalModal = document.getElementById('clinicalAppointmentModal');
+        const clinicalModalContent = document.getElementById('clinicalModalContent');
+        const clinicalForm = document.getElementById('clinicalAppointmentForm');
+        const clinicalSuccessMsg = document.getElementById('clinicalSuccessMessage');
+
+        function openClinicalModal(serviceType) {
+            // Reset state
+            clinicalForm.classList.remove('hidden');
+            clinicalSuccessMsg.classList.add('hidden');
+            clinicalSuccessMsg.classList.remove('flex');
+            clinicalForm.reset();
+            document.getElementById('clinical-service').value = serviceType;
+            
+            // Show modal
+            clinicalModal.classList.remove('hidden');
+            clinicalModal.classList.add('flex');
+            setTimeout(() => {
+                clinicalModalContent.classList.remove('scale-95');
+                clinicalModalContent.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeClinicalModal() {
+            clinicalModalContent.classList.remove('scale-100');
+            clinicalModalContent.classList.add('scale-95');
+            setTimeout(() => {
+                clinicalModal.classList.add('hidden');
+                clinicalModal.classList.remove('flex');
+            }, 200);
+        }
+
+        function submitClinicalForm(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('clinical-name').value;
+            const phone = document.getElementById('clinical-phone').value;
+            const service = document.getElementById('clinical-service').value;
+            
+            const message = `*New Clinical Appointment Request*\n\n*Name:* ${name}\n*Phone:* ${phone}\n*Treatment Required:* ${service}\n\nPlease let me know your availability.`;
+            const whatsappUrl = `https://wa.me/919328093013?text=${encodeURIComponent(message)}`;
+            
+            window.open(whatsappUrl, '_blank');
+
+            clinicalForm.classList.add('hidden');
+            clinicalSuccessMsg.classList.remove('hidden');
+            clinicalSuccessMsg.classList.add('flex');
+            
+            setTimeout(() => {
+                closeClinicalModal();
+            }, 3000);
+        }
+        
+        // Close modal when clicking outside
+        clinicalModal.addEventListener('click', (e) => {
+            if (e.target === clinicalModal) closeClinicalModal();
+        });
+
+        // Oral Screening Modal Scripts
+        const osModal = document.getElementById('osAppointmentModal');
+        const osModalContent = document.getElementById('osModalContent');
+        const osForm = document.getElementById('osAppointmentForm');
+        const osSuccessMsg = document.getElementById('osSuccessMessage');
+
+        function openOsModal(e) {
+            if(e) e.preventDefault();
+            // Reset state
+            osForm.classList.remove('hidden');
+            osSuccessMsg.classList.add('hidden');
+            osSuccessMsg.classList.remove('flex');
+            osForm.reset();
+            document.getElementById('os-reason').value = 'Oral Screening';
+            
+            // Show modal with animation
+            osModal.classList.remove('hidden');
+            osModal.classList.add('flex');
+            setTimeout(() => {
+                osModalContent.classList.remove('scale-95');
+                osModalContent.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeOsModal() {
+            // Hide modal with animation
+            osModalContent.classList.remove('scale-100');
+            osModalContent.classList.add('scale-95');
+            setTimeout(() => {
+                osModal.classList.add('hidden');
+                osModal.classList.remove('flex');
+            }, 200);
+        }
+
+        function submitOsForm(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('os-name').value;
+            const phone = document.getElementById('os-phone').value;
+            const reason = document.getElementById('os-reason').value;
+            
+            // Construct WhatsApp message
+            const message = `*New Appointment Request*\n\n*Name:* ${name}\n*Phone:* ${phone}\n*Reason:* ${reason}`;
+            const whatsappUrl = `https://wa.me/919328093013?text=${encodeURIComponent(message)}`;
+            
+            // Open WhatsApp in a new tab
+            window.open(whatsappUrl, '_blank');
+
+            // Hide form, show success state
+            osForm.classList.add('hidden');
+            osSuccessMsg.classList.remove('hidden');
+            osSuccessMsg.classList.add('flex');
+            
+            // Auto close after 3 seconds
+            setTimeout(() => {
+                closeOsModal();
+            }, 3000);
+        }
+        
+        // Close modal when clicking outside the box
+        osModal.addEventListener('click', (e) => {
+            if (e.target === osModal) {
+                closeOsModal();
+            }
+        });
+
+        // --- TOBACCO CESSATION SCRIPTS ---
+
+        function calculateSavings() {
+            const cigsPerDay = parseFloat(document.getElementById('calc-cigs').value);
+            const costPerPack = parseFloat(document.getElementById('calc-cost').value);
+            const resultBox = document.getElementById('calc-result-box');
+            const savingsGrid = document.getElementById('savings-grid');
+
+            if (!cigsPerDay || !costPerPack || cigsPerDay <= 0 || costPerPack <= 0) {
+                savingsGrid.innerHTML = `<div class="col-span-2 p-4 bg-red-50 text-red-600 rounded text-sm">Invalid inputs. Please enter numbers greater than 0.</div>`;
+                resultBox.classList.remove('hidden');
+                return;
+            }
+
+            const dailyCost = cigsPerDay * costPerPack;
+            const timeframes = {
+                week: { days: 7, label: "1 Week", icon: "calendar" },
+                month: { days: 30, label: "1 Month", icon: "calendar-days" },
+                year: { days: 365, label: "1 Year", icon: "calendar-check" },
+                decade: { days: 3650, label: "10 Years", icon: "landmark" }
+            };
+
+            const formatter = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
+            
+            const getBuySuggestion = (amount) => {
+                if (amount < 1000) return "A nice dinner";
+                if (amount < 10000) return "Premium headphones";
+                if (amount < 50000) return "A new smartphone";
+                if (amount < 150000) return "A premium laptop";
+                return "A major life investment";
+            };
+
+            let htmlContent = '';
+            for (const key in timeframes) {
+                const amount = dailyCost * timeframes[key].days;
+                htmlContent += `
+                    <div class="bg-emerald-50 p-4 rounded-xl border border-emerald-100">
+                        <div class="flex items-center gap-2 text-emerald-800 mb-1">
+                            <i data-lucide="${timeframes[key].icon}" class="w-4 h-4"></i>
+                            <span class="text-xs font-bold uppercase tracking-wider">${timeframes[key].label}</span>
+                        </div>
+                        <div class="text-xl font-extrabold text-emerald-600">${formatter.format(amount)}</div>
+                        <div class="text-[10px] text-slate-500 mt-2">Could buy: ${getBuySuggestion(amount)}</div>
+                    </div>`;
+            }
+            savingsGrid.innerHTML = htmlContent;
+            resultBox.classList.remove('hidden');
+            lucide.createIcons(); // Re-render newly injected lucide icons
+        }
+
+        function handleQuitPlanSubmit(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('plan-name').value;
+            const date = document.getElementById('plan-date').value;
+            const reason = document.getElementById('plan-reason').value;
+            const trigger = document.getElementById('plan-trigger').value;
+            const phoneNumber = "919328093013";
+
+            if (!name || !date || !reason || !trigger) return;
+
+            // Construct WhatsApp Message
+            const message = `Hello Doctor, I would like to book an appointment for tobacco cessation.\n\n` +
+                            `*Patient Name:* ${name}\n` +
+                            `*Target Quit Date:* ${date}\n` +
+                            `*Reason for Quitting:* ${reason}\n` +
+                            `*Primary Trigger:* ${trigger}\n\n` +
+                            `Please let me know your availability.`;
+
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+
+            // UI Feedback
+            const successMsg = document.getElementById('plan-success-msg');
+            successMsg.innerHTML = `
+                <div class="font-bold mb-2">Connecting to WhatsApp...</div>
+                <div class="text-xs">Opening chat with Dr. for ${name}'s appointment.</div>
+            `;
+            successMsg.classList.remove('hidden');
+
+            // Redirect to WhatsApp
+            setTimeout(() => {
+                window.open(whatsappUrl, '_blank');
+                // Reset form after sending
+                setTimeout(() => {
+                    document.getElementById('quit-plan-form').reset();
+                    successMsg.classList.add('hidden');
+                }, 2000);
+            }, 800);
+        }
+    </script>
+</body>
+</html>
